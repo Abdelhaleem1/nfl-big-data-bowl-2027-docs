@@ -1,112 +1,267 @@
 {
-  "metadata_schema_version": "1.0.0",
-  "pipeline_version": "1.0.0",
-  "generated_at_utc": "2026-10-25T17:24:56.481206+00:00",
+  "metadata_schema_version": "2.0.0",
+  "pipeline_version": "2.0.0",
+  "generated_at_utc": "2026-12-04T17:09:45.307512+00:00",
   "competition_overview": {
     "official_title": "NFL Big Data Bowl 2027",
-    "edition": "9th Annual NFL Big Data Bowl",
+    "edition": "9th Annual NFL Big Data Bowl (2023\u20132025 Rookie Cohort, 510 Prospects)",
+    "license": "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
     "kaggle_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
     "nfl_ops_url": "https://operations.nfl.com/programs-initiatives/innovation/big-data-bowl",
-    "research_objective": "Connect 10 Hz NFL Scouting Combine wearable sensor tracking data (`combine_tracking.csv`) and standardized Combine drill scores (`combine_results.csv`) with regular-season NFL game performance (`player_play.csv`, `game_tracking_2023/2024/2025.csv`, `player_career_successes.csv`) across five core position groups: Wide Receivers (WR), Tight Ends (TE), Defensive Backs (DB), Offensive Linemen (OL), and Defensive Linemen (DL).",
-    "problem_paradigm": "Analytical & Research-Oriented Discovery Challenge \u2014 Unlike conventional single-column supervised leaderboard competitions, the NFL Big Data Bowl evaluates teams on the originality, statistical rigor, football actionability, and visualization clarity of their research framework connecting pre-draft Combine movement traits to regular-season NFL performance.",
-    "target_column_policy": "Do not assume a single mandatory target column exists. While `player_career_successes.csv` and `player_play.csv` provide official career and play-level outcome benchmarks, researchers may formulate specific kinematic transfer metrics, route/trench efficiency outcomes, or career milestone models appropriate to their chosen position group and drill hypothesis.",
+    "research_objective": "Connect 10 Hz NFL Scouting Combine optical tracking (`combine_tracking.csv`: 463,189 frames across 6,310 drill attempts) and standardized Combine measurements (`combine_results.csv`) with multi-season NFL play metrics (`player_play.csv`: 314,197 snaps, 64 columns), in-game 10 Hz tracking (`game_tracking_2023/2024/2025.csv`: 22.65M frames), and career volume/accolades (`player_career_successes.csv`) for 510 rookie prospects across five position groups: DB (122), OL (121), DL (118), WR (107), and TE (42).",
+    "problem_paradigm": "Analytical & Research-Oriented Discovery Challenge \u2014 Evaluated on originality, statistical rigor, football actionability, and visualization clarity rather than a single fixed prediction column.",
+    "target_column_policy": "No single mandatory prediction target column is prescribed. Researchers may evaluate play-level Next Gen Stats outcomes (`separation_at_pass_forward`, `player_get_off`, `peak_pressure_probability_allowed`, `yards_after_catch`), in-game speed/fluidity transfer, or exposure-normalized career snap/start volume in `player_career_successes.csv`.",
     "position_groups": [
       {
-        "code": "WR",
-        "name": "Wide Receivers",
-        "focus": "Linear release burst, top-end speed maintenance, braking impulse entering route breaks, and exit velocity retention."
-      },
-      {
-        "code": "TE",
-        "name": "Tight Ends",
-        "focus": "Size-adjusted acceleration, hybrid inline blocking momentum vs. route-break separation efficiency."
-      },
-      {
         "code": "DB",
-        "name": "Defensive Backs",
-        "focus": "Backpedal-to-sprint hip-turn angular velocity (`do/dt`), lateral strafe fluidity (`|o - dir|`), and closing burst."
+        "name": "Defensive Backs (122)",
+        "focus": "Largest cohort (23.9%). Backpedal-to-sprint transition speed in wave drills vs. coverage snaps and in-game hip-turn fluidity (`o`, `dir`)."
       },
       {
         "code": "OL",
-        "name": "Offensive Linemen",
-        "focus": "First-step 0.5s pass-set impulse, lateral mirror-and-slide agility, and mass-adjusted momentum."
+        "name": "Offensive Linemen (121)",
+        "focus": "23.7% of cohort. Pull/mirror drill acceleration & mass-momentum vs. NFL `peak_pressure_probability_allowed` and `pressure_allowed`."
       },
       {
         "code": "DL",
-        "name": "Defensive Linemen",
-        "focus": "First-step pass-rush get-off (`0.0s-0.5s` burst), 3-cone bend/cornering curvature, and power-to-mass ratio."
+        "name": "Defensive Linemen (118)",
+        "focus": "23.1% of cohort. First-step 0.5s burst & hoop/bend agility vs. NFL `player_get_off`, `quick_pressure`, and `time_to_pressure`."
+      },
+      {
+        "code": "WR",
+        "name": "Wide Receivers (107)",
+        "focus": "21.0% of cohort. Gauntlet/route-drill braking efficiency and top speed vs. NFL `separation_at_pass_forward` and YAC over expected."
+      },
+      {
+        "code": "TE",
+        "name": "Tight Ends (42)",
+        "focus": "8.2% of cohort. Hybrid size-adjusted burst and route-break efficiency balancing blocking snaps and receiving separation."
+      }
+    ]
+  },
+  "empirical_charts": {
+    "cohort_by_combine_position": [
+      {
+        "code": "DB",
+        "count": 122,
+        "pct": 23.9
+      },
+      {
+        "code": "OL",
+        "count": 121,
+        "pct": 23.7
+      },
+      {
+        "code": "DL",
+        "count": 118,
+        "pct": 23.1
+      },
+      {
+        "code": "WR",
+        "count": 107,
+        "pct": 21.0
+      },
+      {
+        "code": "TE",
+        "count": 42,
+        "pct": 8.2
+      }
+    ],
+    "cohort_by_draft_year": [
+      {
+        "year": 2023,
+        "count": 160
+      },
+      {
+        "year": 2024,
+        "count": 177
+      },
+      {
+        "year": 2025,
+        "count": 173
+      }
+    ],
+    "draft_status_split": {
+      "drafted": 383,
+      "undrafted_udfa": 127
+    },
+    "combine_drill_missingness": [
+      {
+        "label": "3-Cone Drill (`three_cone`)",
+        "column": "three_cone",
+        "missing_count": 330,
+        "present_count": 180,
+        "missing_pct": 64.7
+      },
+      {
+        "label": "Bench Press (`bench_reps`)",
+        "column": "bench_reps",
+        "missing_count": 318,
+        "present_count": 192,
+        "missing_pct": 62.4
+      },
+      {
+        "label": "Short Shuttle (`short_shuttle`)",
+        "column": "short_shuttle",
+        "missing_count": 309,
+        "present_count": 201,
+        "missing_pct": 60.6
+      },
+      {
+        "label": "Broad Jump (`broad_jump`)",
+        "column": "broad_jump",
+        "missing_count": 87,
+        "present_count": 423,
+        "missing_pct": 17.1
+      },
+      {
+        "label": "40-Yard Dash (`forty`)",
+        "column": "forty",
+        "missing_count": 86,
+        "present_count": 424,
+        "missing_pct": 16.9
+      },
+      {
+        "label": "10-Yard Split (`ten_yd_split`)",
+        "column": "ten_yd_split",
+        "missing_count": 85,
+        "present_count": 425,
+        "missing_pct": 16.7
+      },
+      {
+        "label": "Vertical Jump (`vertical`)",
+        "column": "vertical",
+        "missing_count": 72,
+        "present_count": 438,
+        "missing_pct": 14.1
+      },
+      {
+        "label": "NGS Athleticism (`ngs_athleticism_score`)",
+        "column": "ngs_athleticism_score",
+        "missing_count": 0,
+        "present_count": 510,
+        "missing_pct": 0.0
+      }
+    ],
+    "combine_tracking_drill_types": [
+      {
+        "drill_type": "SKILL_DRILLS_WR",
+        "frames": 120383
+      },
+      {
+        "drill_type": "SKILL_DRILLS_DB",
+        "frames": 94623
+      },
+      {
+        "drill_type": "SKILL_DRILLS_DL",
+        "frames": 77428
+      },
+      {
+        "drill_type": "SKILL_DRILLS_OL",
+        "frames": 61129
+      },
+      {
+        "drill_type": "FORTY_YARD_DASH",
+        "frames": 41500
+      },
+      {
+        "drill_type": "SKILL_DRILLS_TE",
+        "frames": 37222
+      },
+      {
+        "drill_type": "THREE_CONE_DRILL",
+        "frames": 15951
+      },
+      {
+        "drill_type": "SHORT_SHUTTLE",
+        "frames": 11690
+      },
+      {
+        "drill_type": "SKILL_DRILLS_LB",
+        "frames": 3263
+      }
+    ],
+    "games_by_season_type": [
+      {
+        "season_type": "REG",
+        "count": 816
+      },
+      {
+        "season_type": "PRE",
+        "count": 147
+      },
+      {
+        "season_type": "POST",
+        "count": 39
       }
     ]
   },
   "research_questions": [
     {
       "id": "RQ-01",
-      "title": "Combine Deceleration & Braking Efficiency vs. NFL Route Separation (WR / TE)",
+      "title": "Combine Braking & Cut Kinematics vs. NFL Route Separation (WR / TE)",
       "category": "Combine Kinematics to On-Field Performance",
       "position_groups": [
         "WR",
         "TE"
       ],
-      "question": "Does a prospect's braking efficiency and transition time during the Combine 3-cone and 20-yard short shuttle drills provide incremental information about regular-season route-break velocity retention beyond traditional stopwatch drill times?",
-      "why_it_matters": "Stopwatch times conflate linear straight-line speed with change-of-direction mechanics. Two wide receivers with identical 7.00s 3-cone times may exhibit drastically different deceleration profiles entering the cone vs. re-acceleration exiting the break. On NFL passing downs, separation on sharp-breaking routes (Out, Dig, Comeback, Hitch) depends on minimizing deceleration warnings (sink-and-brake phase) and retaining exit velocity.",
+      "question": "Does a prospect's braking deceleration (`ds/dt`) and directional-change speed retention during Combine skill drills (`SKILL_DRILLS_WR`, `SKILL_DRILLS_TE`, `THREE_CONE_DRILL`, `SHORT_SHUTTLE`) predict regular-season `separation_at_pass_forward` and `yards_after_catch` beyond traditional stopwatch times (`forty`, `three_cone`, `short_shuttle`)?",
+      "why_it_matters": "64.7% of prospects opted out of `three_cone` and 60.6% opted out of `short_shuttle` in `combine_results.csv`, yet many ran position-specific route and gauntlet drills (`GAUNTLET_DRILL`, `OVER_SHOULDER_ADJUST`) captured at 10 Hz in `combine_tracking.csv`. Extracting braking efficiency from optical tracking recovers agility signals even for stopwatch opt-outs.",
       "relevant_tables": [
         "players.csv",
         "combine_results.csv",
         "combine_tracking.csv",
         "player_play.csv",
-        "game_tracking_2023.csv",
-        "game_tracking_2024.csv",
-        "game_tracking_2025.csv"
+        "games.csv"
       ],
       "exact_columns": [
-        "players.csv: nflId, position, height, weight",
-        "combine_results.csv: nflId, threeConeDrill, twentyYardShuttle, fortyYardDash",
-        "combine_tracking.csv: nflId, drillType, frameId, x, y, s, a, o, dir, event",
-        "player_play.csv: gameId, playId, nflId, routeRan",
-        "game_tracking_2023/2024/2025.csv: gameId, playId, nflId, frameId, s, a, o, dir, event"
+        "players.csv: nfl_id, draft_year, nfl_position, draft_overall_pick",
+        "combine_results.csv: nfl_id, combine_position, forty, three_cone, short_shuttle, ngs_athleticism_score",
+        "combine_tracking.csv: event_id, nfl_id, entity_type, time, drill_type, drill_name, x, y, s, a, dir",
+        "player_play.csv: game_id, play_id, nfl_id, route_ran, separation_at_pass_forward, cushion, yards_after_catch, expected_yards_after_catch",
+        "games.csv: game_id, season, season_type"
       ],
       "required_joins": [
-        "players.csv (nflId) -> combine_results.csv (nflId) [1:1 expected]",
-        "players.csv (nflId) -> combine_tracking.csv (nflId) [1:N frame-level; aggregate to player-drill before joining to play outcomes]",
-        "player_play.csv (gameId, playId, nflId) -> game_tracking_YYYY.csv (gameId, playId, nflId) [1:N frame-level]"
+        "players.csv (nfl_id) -> combine_results.csv (nfl_id) [Verified 1:1, 510/510]",
+        "players.csv (nfl_id) -> combine_tracking.csv (nfl_id) [Filter entity_type == 'PLAYER' & aggregate per event_id]",
+        "player_play.csv (game_id) -> games.csv (game_id) [Filter season_type == 'REG' to exclude 147 preseason games]"
       ],
       "proposed_features": [
         "FE-02: Braking Deceleration Impulse & Entry-to-Exit Speed Ratio",
-        "FE-03: Orientation-Direction Divergence (|o - dir| CoD Fluidity)",
-        "FE-07: In-Game Route-Break Velocity Retention Index"
+        "FE-03: Directional Curvature & Cut Sharpness (`d(dir)/dt`)",
+        "FE-07: In-Game Route-Break Velocity Retention & Separation Over Cushion"
       ],
       "suggested_visualizations": [
-        "Phase-aligned velocity (s) and tangential acceleration (ds/dt) curves around Combine cone turns vs. stopwatch quartiles.",
-        "Bivariate partial-dependence contour of Combine Braking Efficiency vs. NFL Route-Break Velocity Retention stratified by WR/TE."
+        "Velocity and tangential deceleration curves aligned to cut apexes across Combine WR/TE drills.",
+        "Out-of-sample partial R\u00b2 comparison: stopwatch `forty`/`three_cone` vs. 10 Hz braking features predicting `separation_at_pass_forward`."
       ],
       "statistical_and_ml_methods": [
-        "Functional Data Analysis (FDA) / B-spline registration of 10 Hz velocity curves around apex turns.",
-        "Hierarchical Bayesian mixed-effects regression predicting play-level route break exit speed with random intercepts for player (`nflId`) and route type (`routeRan`), testing incremental likelihood ratio over stopwatch `threeConeDrill`."
+        "Hierarchical linear mixed-effects model predicting `separation_at_pass_forward` controlling for `cushion`, `route_ran`, and `team_coverage_man_zone`.",
+        "Draft-cohort cross-validation (train on 2023\u20132024 classes, test on 2025 rookies)."
       ],
       "confounders_and_leakage_risks": [
-        "Selection bias: Elite WR prospects increasingly opt out of agility drills at the Combine.",
-        "Tactical confounding: Press vs. off-man coverage and defensive double-teams alter in-game route deceleration.",
-        "Temporal leakage hazard: Must strictly ensure Combine tracking precedes the regular-season seasons evaluated."
+        "64.7% stopwatch opt-out rate in `three_cone` creates MNAR missingness; compare against `ngs_athleticism_score` (0% null).",
+        "Exclude `entity_type == 'BALL'` rows (32,095 rows) in `combine_tracking.csv` and filter `games.season_type == 'REG'`."
       ],
-      "sample_size_considerations": "Requires filtering to WR/TE prospects who both completed Combine agility tracking and logged sufficient regular-season route snaps (>= 100 routes ran).",
-      "validation_strategy": "Draft-cohort out-of-sample cross-validation (e.g., train on earlier draft classes, evaluate rank-order calibration on subsequent rookie cohorts) and bootstrap confidence intervals over player clusters.",
+      "sample_size_considerations": "107 WR + 42 TE = 149 receiving prospects in the 510-player cohort.",
+      "validation_strategy": "Leave-one-draft-year-out CV with player-clustered bootstrap confidence intervals.",
       "supporting_or_weakening_evidence": {
-        "supports": "Out-of-sample partial R^2 or C-index improvement (>0.03) when adding 10 Hz braking features to a baseline model containing stopwatch 3-cone and 40-yard dash times.",
-        "weakens": "High collinearity (r > 0.90) between sensor braking integrals and simple stopwatch times, or low test-retest stability across game seasons."
+        "supports": "Statistically significant improvement in out-of-sample `separation_at_pass_forward` prediction after controlling for `cushion`, `forty`, and `ngs_athleticism_score`.",
+        "weakens": "High variance across non-standardized on-field skill drills (`drill_name`) masking true agility signal."
       },
-      "known_limitations": "Cannot claim causal interventions without accounting for collegiate coaching and NFL offensive scheme role assignment.",
-      "feasibility_status": "Feasible (Requires local download and profiling of combine_tracking.csv, player_play.csv, and game_tracking CSVs)"
+      "known_limitations": "Game tracking is cohort-only (does not include all 22 players), so separation must use `player_play.csv`'s official `separation_at_pass_forward`.",
+      "feasibility_status": "Verified Feasible (100% of required columns verified in local CSVs)"
     },
     {
       "id": "RQ-02",
-      "title": "First-Step Kinematic Impulse in Trench Prospects (OL / DL) & Pass-Rush / Pass-Set Translation",
+      "title": "Trench First-Step Burst & Mass-Momentum (OL / DL) vs. Get-Off & Pressure Allowed",
       "category": "Trench Biomechanics & Force Proxy",
       "position_groups": [
         "OL",
         "DL"
       ],
-      "question": "How well do initial 0.0s\u20130.5s acceleration impulse and body-mass-adjusted momentum during Combine drills predict post-snap first-step burst and trench engagement kinematics for Offensive and Defensive Linemen in NFL regular-season games?",
-      "why_it_matters": "For OL and DL prospects, the final 40-yard dash time (30\u201340 yards downfield) is biomechanically unrepresentative of trench play, which occurs within 1.5 seconds and 3\u20135 yards of the line of scrimmage. Even the 10-yard split is a coarse cumulative timer. 10 Hz sensor tracking allows measuring peak initial acceleration (`a` in frames 1\u20135), jerk (`da/dt`), and mass-adjusted momentum (`weight * s`).",
+      "question": "Do 0.0s\u20130.5s acceleration impulse and body-mass-adjusted momentum from `combine_tracking.csv` (`SKILL_DRILLS_OL`, `SKILL_DRILLS_DL`, `FORTY_YARD_DASH`) predict NFL `player_get_off`, `time_to_pressure`, and `peak_pressure_probability_allowed` in `player_play.csv` better than `ten_yd_split` and `combine_weight`?",
+      "why_it_matters": "For OL (121 prospects) and DL (118 prospects), trench battles are decided in the first 0.5\u20132.5 seconds. `player_play.csv` provides direct Next Gen Stats pass-rush (`player_get_off`, `quick_pressure`, `time_to_pressure`) and pass-protection (`peak_pressure_probability_allowed`, `pressure_allowed`) outcomes.",
       "relevant_tables": [
         "players.csv",
         "combine_results.csv",
@@ -114,56 +269,51 @@
         "player_play.csv",
         "game_tracking_2023.csv",
         "game_tracking_2024.csv",
-        "game_tracking_2025.csv",
-        "player_career_successes.csv"
+        "game_tracking_2025.csv"
       ],
       "exact_columns": [
-        "players.csv: nflId, position, height, weight",
-        "combine_results.csv: nflId, tenYardSplit, fortyYardDash, broadJump",
-        "combine_tracking.csv: nflId, drillType, frameId, s, a, dis, o, dir",
-        "player_play.csv: gameId, playId, nflId",
-        "game_tracking_2023/2024/2025.csv: gameId, playId, nflId, frameId, s, a, o, dir, event"
+        "combine_results.csv: nfl_id, combine_position, combine_weight, arm_length, wing_span, ten_yd_split, broad_jump",
+        "combine_tracking.csv: event_id, nfl_id, entity_type, time, drill_type, drill_name, s, a, dis, dir",
+        "player_play.csv: game_id, play_id, nfl_id, lined_up_position, player_get_off, quick_pressure, time_to_pressure, peak_pressure_probability_allowed, pressure_allowed, dropback_duration"
       ],
       "required_joins": [
-        "players.csv (nflId) -> combine_results.csv (nflId)",
-        "players.csv (nflId) -> combine_tracking.csv (nflId)",
-        "players.csv (nflId) -> player_career_successes.csv (nflId)"
+        "players.csv (nfl_id) -> combine_results.csv (nfl_id) [Verified 1:1]",
+        "players.csv (nfl_id) -> combine_tracking.csv (nfl_id) [Verified 510/510]",
+        "players.csv (nfl_id) -> player_play.csv (nfl_id) [Verified 497/510]"
       ],
       "proposed_features": [
-        "FE-01: First-Step Peak Acceleration & Jerk (0.0s-0.5s Window)",
-        "FE-05: Mass-Adjusted Peak Kinetic Energy & Momentum Proxy",
-        "FE-06: Position-Group Z-Score & Mahalanobis Kinematic Distance"
+        "FE-01: First-Step Peak Acceleration & Jerk Impulse (0.0s\u20130.5s)",
+        "FE-05: Mass-Adjusted Peak Momentum & Kinetic Power Proxy (`combine_weight` \u00d7 `s`)",
+        "FE-06: Position-Group Z-Score & Drill Path Tortuosity"
       ],
       "suggested_visualizations": [
-        "Mass vs. Initial 0.5s Peak Acceleration Pareto frontier for DL and OL prospects.",
-        "Comparison of Combine 0.5s burst percentile vs. NFL regular-season post-`ball_snap` 0.5s burst percentile."
+        "Combine 0.5s mass-momentum vs. NFL median `player_get_off` (DL) and `peak_pressure_probability_allowed` (OL)."
       ],
       "statistical_and_ml_methods": [
-        "Quantile regression (90th percentile in-game burst as a function of Combine 0.5s impulse) to account for play-effort variance.",
-        "Regularized ElasticNet / Gradient Boosted Survival or Ordinal models linking trench impulse to `player_career_successes.csv` benchmarks."
+        "Mixed-effects regression stratified by `lined_up_position` (`EDGE` vs. `INTERIOR_LINE` for DL; `T` vs. `G`/`C` for OL), controlling for `dropback_duration` and `arm_length`."
       ],
       "confounders_and_leakage_risks": [
-        "Stance confounding: 3-point stance in the 40-yard dash vs. 2-point pass-set stance for offensive tackles.",
-        "Play-call effort: Linemen do not sprint at 100% capacity on screen plays or run blocks away from play side; using mean in-game speed instead of 90th/95th percentile post-snap burst introduces severe attenuation bias."
+        "Sanitize the 82 negative-`a` anomaly rows in `game_tracking_2025.csv` if computing in-game frame acceleration.",
+        "Control for `pass_rushers_encountered` (OL) and `blitzing` (DL)."
       ],
-      "sample_size_considerations": "Separate interior DL (DT/NT) from edge rushers (DE) and interior OL (OG/C) from offensive tackles (OT) where sample sizes permit.",
-      "validation_strategy": "Leave-one-draft-class-out validation; stability correlation (ICC) between 2023, 2024, and 2025 regular-season post-snap burst.",
+      "sample_size_considerations": "121 OL + 118 DL = 239 trench prospects in the 510-player cohort.",
+      "validation_strategy": "Draft-year split validation and cross-season stability check across 2023\u20132025.",
       "supporting_or_weakening_evidence": {
-        "supports": "Stronger rank correlation (Spearman rho) between Combine 0.0-0.5s sensor impulse and NFL 95th-percentile post-snap burst than with stopwatch 10-yard split.",
-        "weakens": "High noise or frame-alignment jitter in the first 3 frames of `combine_tracking.csv` relative to `ball_snap` in game tracking."
+        "supports": "Stronger correlation with NFL `player_get_off` / `peak_pressure_probability_allowed` than stopwatch `ten_yd_split` and `arm_length` alone.",
+        "weakens": "High collinearity between 0.5s tracking acceleration and electronic `ten_yd_split`."
       },
-      "known_limitations": "RFID tags mounted in shoulder pads measure torso translation, not independent foot strike or hand punch timing.",
-      "feasibility_status": "Feasible (Pending local CSV acquisition)"
+      "known_limitations": "Optical tracking captures torso centroid translation rather than independent hand-punch or pad-level leverage.",
+      "feasibility_status": "Verified Feasible (All columns & 99.2% join overlaps verified)"
     },
     {
       "id": "RQ-03",
-      "title": "Defensive Back Hip-Flip Fluidity & Backpedal-to-Sprint Transition Mechanics (DB)",
+      "title": "Defensive Back Transition Speed Retention in Combine Wave/Backpedal Drills vs. Coverage Snaps",
       "category": "Positional Drill Biomechanics",
       "position_groups": [
         "DB"
       ],
-      "question": "Can angular velocity of body orientation (`do/dt`) and minimal speed loss during Combine backpedal-and-turn drills quantify 'hip fluidity' in Defensive Backs and predict in-game phase maintenance against vertical and breaking routes?",
-      "why_it_matters": "Scouts routinely describe cornerbacks and safeties as having 'fluid' or 'stiff' hips, a qualitative judgment rarely captured by linear stopwatch tests. During Combine positional drills and agility tests, 10 Hz orientation (`o`) and motion direction (`dir`) vectors directly measure how rapidly a DB can rotate their torso by 180 degrees while minimizing translational deceleration.",
+      "question": "During Combine DB transition drills (`BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION`, `FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE`), how well do rapid directional redirection (`d(dir)/dt`) and speed retention predict NFL in-game hip-turn fluidity (`do/dt` and `|o - dir|` in `game_tracking_*.csv`) and defensive snap volume?",
+      "why_it_matters": "DBs (122 prospects \u2014 the largest group in the dataset) must redirect rapidly without losing speed. Notably, `combine_tracking.csv` provides motion direction `dir` (not torso orientation `o`), while `game_tracking_2023/2024/2025.csv` provides BOTH `o` and `dir`.",
       "relevant_tables": [
         "players.csv",
         "combine_tracking.csv",
@@ -173,43 +323,39 @@
         "game_tracking_2025.csv"
       ],
       "exact_columns": [
-        "players.csv: nflId, position",
-        "combine_tracking.csv: nflId, drillType, frameId, s, a, o, dir",
-        "player_play.csv: gameId, playId, nflId",
-        "game_tracking_2023/2024/2025.csv: gameId, playId, nflId, frameId, x, y, s, a, o, dir"
+        "combine_tracking.csv: event_id, nfl_id, entity_type, time, drill_name, s, a, dir",
+        "player_play.csv: game_id, play_id, nfl_id, lined_up_position, coverage_assignment, coverage_assignment_at_snap, team_coverage_man_zone",
+        "game_tracking_2023/2024/2025.csv: game_id, play_id, nfl_id, time, s, a, o, dir, event"
       ],
       "required_joins": [
-        "players.csv (nflId) -> combine_tracking.csv (nflId)",
-        "player_play.csv (gameId, playId, nflId) -> game_tracking_YYYY.csv (gameId, playId, nflId)"
+        "player_play.csv (game_id, play_id, nfl_id) -> game_tracking_YYYY.csv (game_id, play_id, nfl_id) [Verified 99.1%\u201399.2% overlap]"
       ],
       "proposed_features": [
-        "FE-03: Orientation-Direction Divergence (|o - dir| CoD Fluidity)",
-        "FE-04: Peak Angular Hip-Turn Velocity & Transition Speed Retention"
+        "FE-03: Directional Curvature & Cut Sharpness (`d(dir)/dt`)",
+        "FE-04: In-Game Orientation-Direction Divergence (`|o - dir|`) & Hip-Turn Velocity (`do/dt`)"
       ],
       "suggested_visualizations": [
-        "Polar phase plot of torso orientation (`o`) vs. movement direction (`dir`) during Combine DB drills.",
-        "Speed retention curve across the [-0.5s, +0.5s] window centered on peak angular rotation (`max |do/dt|`)."
+        "Speed-retention profile around peak `|d(dir)/dt|` during `BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION` vs. NFL man-coverage transitions."
       ],
       "statistical_and_ml_methods": [
-        "Circular statistics (von Mises kernel smoothing) on unwrapped orientation angles.",
-        "Mixed-effects modeling of in-game coverage transition speed loss on passing plays."
+        "Circular angle unwrapping via `atan2(sin \u0394\u03b8, cos \u0394\u03b8)` and mixed-effects modeling stratified by `lined_up_position` (`CB`, `SLOT_CB`, `HIGH_SAFETY`)."
       ],
       "confounders_and_leakage_risks": [
-        "Coverage scheme confounding: Zone coverage (eyes on quarterback, backpedal posture) exhibits fundamentally different `|o - dir|` signatures than press-man trail technique.",
-        "Angle wrap-around artifact: Naive subtraction of `o` across the 0/360 degree boundary produces artificial 359-degree spikes if not unwrapped via `atan2(sin(\u0394\u03b8), cos(\u0394\u03b8))`."
+        "Body orientation `o` does NOT exist in `combine_tracking.csv`; Combine transition analysis must rely on `dir` and `s`, while `|o - dir|` applies strictly to `game_tracking_*.csv`.",
+        "Zone (`DEEP_THIRD`, `HOOK_CURL`) vs. `MAN` coverage produce very different in-game movement signatures."
       ],
-      "sample_size_considerations": "Ensure DB drills in `combine_tracking.csv` have sufficient frame density around transition events.",
-      "validation_strategy": "Split-half reliability across multiple Combine drill attempts and cross-season consistency in NFL coverage snaps.",
+      "sample_size_considerations": "122 DB prospects in the 510-player cohort.",
+      "validation_strategy": "Split-half reliability across multiple Combine drill attempts and cross-season stability in 2023\u20132025.",
       "supporting_or_weakening_evidence": {
-        "supports": "High intra-player reliability (ICC > 0.65) of transition speed retention during high `|do/dt|` events between Combine and NFL games.",
-        "weakens": "Sensor orientation `o` jitter during rapid shoulder-pad rotation exceeding the 10 Hz Nyquist frequency for sub-0.2s turns."
+        "supports": "Significant positive rank correlation between Combine transition speed retention and NFL coverage transition velocity retention.",
+        "weakens": "10 Hz sampling aliasing rapid sub-0.2s cuts."
       },
-      "known_limitations": "10 Hz sampling (100 ms per frame) sets a physical resolution limit on sub-100ms micro-movements.",
-      "feasibility_status": "Feasible (Pending local CSV acquisition)"
+      "known_limitations": "Cannot measure DB-to-WR separation directly from `game_tracking_*.csv` because opponent receivers outside the 510 rookie cohort are not tracked.",
+      "feasibility_status": "Verified Feasible (Adjusted for actual schema: `o` is game-tracking only)"
     },
     {
       "id": "RQ-04",
-      "title": "Combine Underwear Speed vs. Functional Padded Game Speed (All 5 Position Groups)",
+      "title": "Combine Unpadded Speed vs. Functional Padded NFL Game Speed Across All 5 Position Groups",
       "category": "Measurement Context Stability",
       "position_groups": [
         "WR",
@@ -218,53 +364,52 @@
         "OL",
         "DL"
       ],
-      "question": "How stable is the rank ordering of peak velocity and acceleration between unpadded Combine drills and padded regular-season NFL games across WR, TE, DB, OL, and DL cohorts, and which kinematic traits exhibit the smallest context-transfer decay?",
-      "why_it_matters": "A central debate in NFL scouting is 'track speed vs. play speed'\u2014prospects who run fast in shorts on a predetermined track at the Combine may slow down disproportionately when wearing pads, reading keys, and reacting to contact on an NFL field.",
+      "question": "How closely does a player's 99th-percentile speed and acceleration in `combine_tracking.csv` translate to their 99th-percentile regular-season padded game speed in `game_tracking_2023/2024/2025.csv` across DB, OL, DL, WR, and TE?",
+      "why_it_matters": "Directly tests the scouting hypothesis of 'track speed vs. play speed' using identical 10 Hz optical tracking units (`yd/s` and `yd/s\u00b2`) across both environments.",
       "relevant_tables": [
         "players.csv",
         "combine_results.csv",
         "combine_tracking.csv",
+        "games.csv",
         "game_tracking_2023.csv",
         "game_tracking_2024.csv",
         "game_tracking_2025.csv"
       ],
       "exact_columns": [
-        "players.csv: nflId, position, weight",
-        "combine_results.csv: nflId, fortyYardDash",
-        "combine_tracking.csv: nflId, drillType, s, a",
-        "game_tracking_2023/2024/2025.csv: nflId, s, a"
+        "combine_results.csv: nfl_id, combine_position, combine_weight, forty",
+        "combine_tracking.csv: nfl_id, entity_type, drill_type, s, a",
+        "games.csv: game_id, season, season_type",
+        "game_tracking_2023/2024/2025.csv: game_id, play_id, nfl_id, s, a, event"
       ],
       "required_joins": [
-        "players.csv (nflId) -> combine_tracking.csv (nflId) [player-level kinematic envelope]",
-        "players.csv (nflId) -> game_tracking_YYYY.csv (nflId) [player-season kinematic envelope]"
+        "games.csv (game_id) -> game_tracking_YYYY.csv (game_id) [Verified 100% match; filter season_type == 'REG']",
+        "players.csv (nfl_id) -> combine_tracking.csv & game_tracking_YYYY.csv [Aggregate per player before joining]"
       ],
       "proposed_features": [
-        "FE-01: First-Step Peak Acceleration & Jerk",
-        "FE-08: Combine-to-Game Kinematic Transfer Ratio (Functional Play Speed Retention)"
+        "FE-08: Combine-to-Game Kinematic Transfer Ratio (KTR_99)"
       ],
       "suggested_visualizations": [
-        "Bland-Altman agreement plots and dumbbell rank-shift charts comparing Combine 99th-percentile speed vs. NFL 99th-percentile speed by position group."
+        "Position-stratified Bland-Altman and rank-shift plots comparing Combine vs. NFL 99th-percentile speed."
       ],
       "statistical_and_ml_methods": [
-        "Intraclass Correlation Coefficients (ICC) and Spearman rank stability across position groups.",
-        "Errors-in-variables regression accounting for opportunity volume (number of NFL snaps played) via empirical Bayes shrinkage."
+        "Intraclass Correlation Coefficients (ICC), Spearman rank correlation, and equal-play Monte Carlo subsampling to remove snap-volume order-statistic bias."
       ],
       "confounders_and_leakage_risks": [
-        "Opportunity/snap-count bias: Sample maximum (`max(s)`) is an order statistic that grows monotonically with sample size (total frames played). A backup WR with 30 snaps will have a downward-biased empirical `max(s)` compared to a starter with 800 snaps.",
-        "Survivorship bias: Only prospects who make an NFL roster and earn regular-season snaps appear in `game_tracking_2023/2024/2025.csv`."
+        "Exclude `entity_type == 'BALL'` in `combine_tracking.csv` and `season_type == 'PRE'` in `games.csv`.",
+        "Control for snap-count exposure (497/510 players have plays in `player_play.csv`; 13 players logged zero tracked plays)."
       ],
-      "sample_size_considerations": "Use exposure-adjusted quantiles or extreme-value theory (Generalized Pareto Distribution) rather than raw sample maxima to compare players with unequal snap counts.",
-      "validation_strategy": "Subsample equal numbers of plays per player (e.g., 50 random plays) via Monte Carlo resampling to eliminate snap-volume bias.",
+      "sample_size_considerations": "497 players with both Combine tracking and in-game plays across 2023\u20132025.",
+      "validation_strategy": "Subsample fixed numbers of active plays per player (e.g., 50 plays) to eliminate exposure bias.",
       "supporting_or_weakening_evidence": {
-        "supports": "Consistent rank preservation (rho > 0.70) after controlling for snap exposure, or identification of specific Combine sub-phases that predict positive transfer.",
-        "weakens": "Severe range restriction among drafted NFL starters obscuring bivariate correlations without Heckman or inverse-probability-of-censoring adjustments."
+        "supports": "Consistent rank preservation (rho > 0.65) or discovery of anthropometric/drill predictors of positive speed transfer.",
+        "weakens": "High noise from low-snap players without empirical Bayes shrinkage."
       },
-      "known_limitations": "Unobserved injury history between Combine and regular season can depress functional game speed.",
-      "feasibility_status": "Feasible (Pending local CSV acquisition)"
+      "known_limitations": "Unobserved in-season injuries can temporarily suppress functional game speed.",
+      "feasibility_status": "Verified Feasible (All 22.65M game tracking frames verified)"
     },
     {
       "id": "RQ-05",
-      "title": "Multivariate Kinematic Archetypes vs. Career Outcomes & Survivorship Bias Adjustment",
+      "title": "Combine Sensor Archetypes vs. Career Snaps, Starts & Draft-Capital Residuals",
       "category": "Career Outcomes & Selection Bias",
       "position_groups": [
         "WR",
@@ -273,8 +418,8 @@
         "OL",
         "DL"
       ],
-      "question": "After adjusting for draft-selection and roster survivorship bias, which multi-dimensional Combine sensor archetypes (combining burst, braking efficiency, angular fluidity, and size) are associated with superior longitudinal outcomes in `player_career_successes.csv`?",
-      "why_it_matters": "Evaluating Combine metrics solely on NFL starters suffers from classic Berkson's / collider stratification bias (often cited in sports analytics as the 'draft selection paradox'). Because NFL front offices already select players using traditional stopwatch metrics (`combine_results.csv`), conditioning on NFL snap volume can artificially attenuate the apparent effect of known metrics while highlighting orthogonal sensor traits that scouts previously under-weighted.",
+      "question": "After adjusting for draft capital (`draft_overall_pick`, UDFA status) and elapsed seasons (`draft_year`), do 10 Hz Combine tracking features predict career snaps (`career_offensive_snaps`, `career_defensive_snaps`) and games started (`career_games_started`) in `player_career_successes.csv` beyond `ngs_final_score`?",
+      "why_it_matters": "NFL teams already draft players using traditional Combine scores and college production (`ngs_final_score`). Testing whether optical tracking predicts snap volume and starts *conditional on draft pick* directly measures actionable scouting alpha.",
       "relevant_tables": [
         "players.csv",
         "combine_results.csv",
@@ -282,40 +427,35 @@
         "player_career_successes.csv"
       ],
       "exact_columns": [
-        "players.csv: nflId, position, height, weight, birthDate",
-        "combine_results.csv: all drill columns",
-        "combine_tracking.csv: nflId, drillType, s, a, o, dir",
-        "player_career_successes.csv: nflId and career outcome columns"
+        "players.csv: nfl_id, draft_year, draft_round, draft_overall_pick, college_conference",
+        "combine_results.csv: nfl_id, combine_position, ngs_athleticism_score, ngs_college_production_score, ngs_final_score",
+        "combine_tracking.csv: nfl_id, entity_type, drill_type, s, a, dis, dir",
+        "player_career_successes.csv: nfl_id, career_offensive_snaps, career_defensive_snaps, career_games_active, career_games_started, ap_all_pro_1st_team, pro_bowl_original_ballot"
       ],
       "required_joins": [
-        "players.csv (nflId) -> combine_results.csv (nflId)",
-        "players.csv (nflId) -> combine_tracking.csv (nflId)",
-        "players.csv (nflId) -> player_career_successes.csv (nflId)"
+        "players.csv (nfl_id) -> combine_results.csv (nfl_id) -> player_career_successes.csv (nfl_id) [Verified exact 1:1 across all 510 players]"
       ],
       "proposed_features": [
-        "FE-05: Mass-Adjusted Peak Kinetic Energy & Momentum Proxy",
-        "FE-06: Position-Group Z-Score & Mahalanobis Kinematic Distance"
+        "FE-01 through FE-06 aggregated to player level"
       ],
       "suggested_visualizations": [
-        "Parallel coordinates / radar profile of Combine sensor archetypes by position group.",
-        "Comparison of unadjusted vs. Inverse Probability of Censoring Weighted (IPCW) effect estimates on career success outcomes."
+        "Snaps-per-eligible-season vs. Draft Pick curve highlighting sensor-identified late-round/UDFA outperformers."
       ],
       "statistical_and_ml_methods": [
-        "Gaussian Mixture Models (GMM) or regularized PCA within each position group to extract orthogonal movement components (Linear Burst, Braking Control, Angular Fluidity, Mass-Momentum).",
-        "Two-stage Heckman selection model or Inverse Probability Weighting (IPW) modeling the probability of logging regular-season snaps before modeling career success metrics."
+        "Regularized Ridge/ElasticNet regression predicting snaps-per-eligible-season (`snaps / (2026 - draft_year)`) controlling for `log(draft_overall_pick)` and `ngs_final_score`."
       ],
       "confounders_and_leakage_risks": [
-        "Draft capital confounding: High draft picks receive guaranteed roster spots and more early-career snaps regardless of rookie efficiency.",
-        "Right-censoring: 2024 and 2025 draft cohorts have fewer elapsed NFL seasons than 2023 cohorts; outcome metrics in `player_career_successes.csv` must be normalized by cohort exposure."
+        "Right-censoring: 2023 draftees have 3 seasons (up to 51 regular-season games) vs. 1 season (17 games) for 2025 rookies. Always divide cumulative counts by eligible seasons (`2026 - draft_year`).",
+        "Extreme sparsity of elite accolades (`ap_all_pro_1st_team`: 6 players; `ap_all_pro_2nd_team`: 2 players; `pro_bowl_original_ballot`: 11 players) makes binary accolade classification underpowered\u2014use continuous snap/start rates as primary outcomes."
       ],
-      "sample_size_considerations": "Bounded by total number of prospects in `combine_results.csv` (~41 KB) and `player_career_successes.csv` (~13.8 KB), likely several hundred prospects total across the 5 position groups.",
-      "validation_strategy": "Nested cross-validation with strict cohort awareness and sensitivity analysis (E-values) for unmeasured draft-capital confounding.",
+      "sample_size_considerations": "510 total prospects (383 drafted + 127 UDFAs).",
+      "validation_strategy": "Nested CV grouped by `draft_year`.",
       "supporting_or_weakening_evidence": {
-        "supports": "Orthogonal sensor components (e.g., braking/fluidity residuals orthogonal to 40-yard dash) showing statistically significant association with `player_career_successes.csv` outcomes.",
-        "weakens": "Small sample size per position group resulting in wide confidence intervals that span zero after multiple-testing correction."
+        "supports": "Statistically significant lift in out-of-sample snap/start-rate prediction over `draft_overall_pick` + `ngs_final_score`.",
+        "weakens": "Confidence intervals spanning zero once draft capital is controlled."
       },
-      "known_limitations": "Observational associations cannot establish what would have happened had an undrafted prospect been given starter snaps.",
-      "feasibility_status": "Feasible (Tier-1 priority once small CSVs are downloaded)"
+      "known_limitations": "Observational draft capital strongly drives early-career playing time independent of physical ability.",
+      "feasibility_status": "Verified Feasible (100% 510/510 player alignment verified)"
     }
   ],
   "feature_engineering": [
@@ -324,11 +464,13 @@
       "name": "First-Step Peak Acceleration & Jerk Impulse (0.0s\u20130.5s Window)",
       "category": "Acceleration & Burst Kinematics",
       "derivation_type": "Aggregated & Transformed",
-      "formula_latex": "a_{\\text{peak}, 0.5\\text{s}} = \\max_{t \\in [t_0, t_0 + 0.5\\text{s}]} a(t), \\quad j_{\\text{peak}, 0.5\\text{s}} = \\max_{t \\in [t_0, t_0 + 0.5\\text{s}]} \\frac{a(t + \\Delta t) - a(t)}{\\Delta t}",
-      "definition": "Maximum instantaneous acceleration and finite-difference jerk within the first 5 frames (0.5 seconds at 10 Hz) following movement initiation in a Combine drill or `ball_snap` in regular-season play.",
+      "formula_latex": "a_{\\text{peak}, 0.5\\text{s}} = \\max_{t \\in [t_0, t_0 + 0.5\\text{s}]} a(t), \\quad j_{\\text{peak}, 0.5\\text{s}} = \\max_{t \\in [t_0, t_0 + 0.5\\text{s}]} \\frac{a(t + 0.1) - a(t)}{0.1}",
+      "definition": "Maximum instantaneous acceleration and finite-difference jerk over the first 5 frames (0.50 seconds at 10 Hz) following drill movement onset (`s > 0.5 yd/s` in `combine_tracking.csv`, filtered to `entity_type == 'PLAYER'`) or `event == 'ball_snap'` in `game_tracking_*.csv`.",
       "input_columns": [
-        "nflId",
-        "frameId",
+        "event_id",
+        "nfl_id",
+        "entity_type",
+        "time",
         "s",
         "a",
         "event"
@@ -339,26 +481,28 @@
         "game_tracking_2024.csv",
         "game_tracking_2025.csv"
       ],
-      "units": "Acceleration: yd/s^2; Jerk: yd/s^3 (given \u0394t = 0.1s)",
-      "windowing_and_aggregation": "Anchor t_0 at drill start event (or first frame where s > 0.5 yd/s if start event is absent) in Combine tracking, and at `event == 'ball_snap'` in game tracking. Aggregate across frames t_0 to t_0 + 5 per attempt/play, then take 90th percentile across plays per player.",
-      "missing_data_handling": "Discard plays/attempts missing the start anchor or containing dropped frame sequences (\u0394frameId > 1) inside the 0.5s window.",
-      "leakage_concerns": "Low leakage risk when computed strictly within pre-draft `combine_tracking.csv`. When computed on game tracking as a target benchmark, restrict to plays from the specific season being evaluated.",
-      "implementation_status": "Documented & Ready for Pipeline Execution",
-      "validation_and_tests": "Verify \u0394t == 0.1s uniformity; assert non-negativity of `a`; verify finite-difference consistency between `s(t+1) - s(t)` and tangential acceleration."
+      "units": "Acceleration: yd/s\u00b2; Jerk: yd/s\u00b3 (\u0394t = 0.10s)",
+      "windowing_and_aggregation": "Sort by `time` within each `event_id` (Combine) or `(game_id, play_id, nfl_id)` (Game); window `[t_0, t_0 + 0.5s]`.",
+      "missing_data_handling": "Filter `entity_type == 'PLAYER'` in Combine tracking and remove the 82 negative-`a` anomaly frames in `game_tracking_2025.csv`.",
+      "leakage_concerns": "Zero leakage when derived strictly from pre-draft `combine_tracking.csv`.",
+      "implementation_status": "Verified Against Real Schema",
+      "validation_and_tests": "Verify uniform 0.10s timestamp deltas between consecutive frames and non-negative `a`."
     },
     {
       "id": "FE-02",
       "name": "Braking Deceleration Impulse & Entry-to-Exit Speed Ratio",
       "category": "Deceleration & Change of Direction",
       "derivation_type": "Transformed & Windowed",
-      "formula_latex": "a_{\\text{tangential}}(t) = \\frac{s(t) - s(t - \\Delta t)}{\\Delta t}, \\quad I_{\\text{brake}} = \\sum_{t \\in W_{\\text{pre-cut}}} \\min(0, a_{\\text{tangential}}(t)) \\cdot \\Delta t, \\quad R_{\\text{speed}} = \\frac{s(t_{\\text{apex}} + 0.5\\text{s})}{s(t_{\\text{apex}} - 0.5\\text{s})}",
-      "definition": "Signed tangential deceleration integrated over the 0.5s braking window prior to a direction-change apex (`t_apex`), paired with the ratio of exit speed (+0.5s post-apex) to entry speed (-0.5s pre-apex).",
+      "formula_latex": "a_{\\text{tan}}(t) = \\frac{s(t) - s(t - 0.1)}{0.1}, \\quad I_{\\text{brake}} = \\sum_{t \\in W_{\\text{pre-cut}}} \\min(0, a_{\\text{tan}}(t)) \\cdot 0.1, \\quad R_{\\text{speed}} = \\frac{s(t_{\\text{apex}} + 0.5\\text{s})}{s(t_{\\text{apex}} - 0.5\\text{s})}",
+      "definition": "Signed tangential deceleration integrated over the 0.5s braking window prior to a direction-change apex (`t_apex`), paired with the ratio of exit speed (+0.5s) to entry speed (-0.5s).",
       "input_columns": [
-        "nflId",
-        "drillType",
-        "frameId",
+        "event_id",
+        "nfl_id",
+        "entity_type",
+        "drill_type",
+        "drill_name",
+        "time",
         "s",
-        "a",
         "dir"
       ],
       "source_tables": [
@@ -367,197 +511,204 @@
         "game_tracking_2024.csv",
         "game_tracking_2025.csv"
       ],
-      "units": "Tangential Deceleration: yd/s^2; Braking Impulse: yd/s; Speed Ratio: dimensionless [0, 2]",
-      "windowing_and_aggregation": "Identify change-of-direction apex `t_apex` as local minimum of speed `s(t)` coinciding with angular path deflection `|\u0394dir| > 45\u00b0`. Window [-5, +5] frames around `t_apex`.",
-      "missing_data_handling": "Require at least 5 contiguous frames before and after `t_apex` and entry speed `s(t_apex - 0.5s) >= 3.0 yd/s` to avoid dividing by near-zero stationary speeds.",
-      "leakage_concerns": "None when derived from Combine agility drills (3-cone, 20-yard shuttle, positional cuts).",
-      "implementation_status": "Documented & Ready for Pipeline Execution",
-      "validation_and_tests": "Note that Next Gen Stats column `a` is unsigned magnitude; signed braking MUST be derived via `ds/dt` or projection of acceleration vector onto velocity vector."
+      "units": "Tangential Deceleration: yd/s\u00b2; Braking Impulse: yd/s; Ratio: dimensionless",
+      "windowing_and_aggregation": "Detect cut apex `t_apex` as local minimum of `s(t)` coinciding with unwrapped `|\u0394dir| > 45\u00b0`; window `[-0.5s, +0.5s]` around `t_apex`.",
+      "missing_data_handling": "Require 5 contiguous 0.10s frames before and after `t_apex` and entry speed >= 3.0 yd/s.",
+      "leakage_concerns": "None when derived from Combine agility/skill drills.",
+      "implementation_status": "Verified Against Real Schema",
+      "validation_and_tests": "Because column `a` is unsigned magnitude in Combine & 2023\u20132024 tracking, signed braking MUST be computed via `ds/dt`."
     },
     {
       "id": "FE-03",
-      "name": "Orientation-Direction Divergence (Torso-Path Alignment Angle)",
-      "category": "Angular & Biomechanical Fluidity",
+      "name": "Directional Curvature & Cut Angular Velocity (Combine & Game)",
+      "category": "Angular & Change-of-Direction Mechanics",
       "derivation_type": "Transformed",
-      "formula_latex": "\\delta_{\\theta}(t) = \\left| \\operatorname{atan2}\\!\\big(\\sin(o(t) - \\text{dir}(t)),\\, \\cos(o(t) - \\text{dir}(t))\\big) \\right| \\cdot \\frac{180}{\\pi}",
-      "definition": "Smallest circular angle in [0\u00b0, 180\u00b0] between the direction the player's chest/shoulders are facing (`o`) and the direction their center of mass is moving (`dir`). Quantifies backpedaling (\u03b4 \u2248 180\u00b0), lateral shuffling/strafe (\u03b4 \u2248 90\u00b0), and linear forward sprinting (\u03b4 \u2248 0\u00b0).",
+      "formula_latex": "\\omega_{\\text{dir}}(t) = \\frac{\\operatorname{atan2}\\!\\big(\\sin(\\text{dir}(t) - \\text{dir}(t-0.1)),\\, \\cos(\\text{dir}(t) - \\text{dir}(t-0.1))\\big)}{0.1}, \\quad \\kappa(t) = \\frac{|\\omega_{\\text{dir}}(t)|_{\\text{rad/s}}}{\\max(s(t), 0.5)}",
+      "definition": "Circular-unwrapped rate of turn (`deg/s`) and spatial path curvature (`rad/yd`) computed from motion direction `dir` and speed `s`. Works identically across BOTH `combine_tracking.csv` and `game_tracking_*.csv` (since `dir` is present in all tracking files).",
       "input_columns": [
+        "time",
+        "dir",
+        "s",
+        "entity_type"
+      ],
+      "source_tables": [
+        "combine_tracking.csv",
+        "game_tracking_2023.csv",
+        "game_tracking_2024.csv",
+        "game_tracking_2025.csv"
+      ],
+      "units": "Angular Velocity: deg/s; Curvature: rad/yd",
+      "windowing_and_aggregation": "Mask stationary frames (`s < 1.0 yd/s`) where `dir` is noisy; aggregate peak `|\u03c9_dir| * s` per drill attempt.",
+      "missing_data_handling": "Filter `entity_type == 'PLAYER'` in Combine tracking.",
+      "leakage_concerns": "None.",
+      "implementation_status": "Verified Against Real Schema",
+      "validation_and_tests": "Test circular wrap-around: 355\u00b0 -> 5\u00b0 must yield +10\u00b0 (+100 deg/s), never -350\u00b0."
+    },
+    {
+      "id": "FE-04",
+      "name": "In-Game Orientation-Direction Divergence & Hip-Turn Velocity (`game_tracking` Only)",
+      "category": "In-Game Angular Fluidity",
+      "derivation_type": "Transformed & Aggregated",
+      "formula_latex": "\\delta_{\\theta}(t) = \\left|\\operatorname{atan2}\\!\\big(\\sin(o(t) - \\text{dir}(t)),\\, \\cos(o(t) - \\text{dir}(t))\\big)\\right| \\cdot \\frac{180}{\\pi}, \\quad \\omega_o(t) = \\frac{\\Delta_{\\text{circ}} o(t)}{0.1}",
+      "definition": "Circular angle in `[0\u00b0, 180\u00b0]` between torso orientation `o` and movement direction `dir` (quantifying backpedal `\u2248180\u00b0`, lateral strafe `\u224890\u00b0`, and forward sprint `\u22480\u00b0`), plus peak torso hip-turn angular velocity `\u03c9_o`. Applies exclusively to `game_tracking_2023/2024/2025.csv` because `o` is not recorded in `combine_tracking.csv`.",
+      "input_columns": [
+        "game_id",
+        "play_id",
+        "nfl_id",
+        "time",
         "o",
         "dir",
         "s"
       ],
       "source_tables": [
-        "combine_tracking.csv",
         "game_tracking_2023.csv",
         "game_tracking_2024.csv",
         "game_tracking_2025.csv"
       ],
-      "units": "Degrees (deg) in [0.0, 180.0]",
-      "windowing_and_aggregation": "Computed frame-by-frame for all frames where `s >= 1.0 yd/s` (since `dir` is undefined/noisy when stationary). Summarized via mean and 90th-percentile speed achieved while in strafe/backpedal posture (`\u03b4_\u03b8 > 60\u00b0`).",
-      "missing_data_handling": "Mask frames where `o` or `dir` is null or `s < 1.0 yd/s`.",
-      "leakage_concerns": "None.",
-      "implementation_status": "Documented & Unit-Tested Formula",
-      "validation_and_tests": "Unit test boundary wrapping: e.g., o = 355\u00b0, dir = 5\u00b0 must yield \u03b4_\u03b8 = 10\u00b0, never 350\u00b0."
-    },
-    {
-      "id": "FE-04",
-      "name": "Peak Angular Hip-Turn Velocity & Transition Speed Retention",
-      "category": "Angular & Biomechanical Fluidity",
-      "derivation_type": "Transformed & Aggregated",
-      "formula_latex": "\\omega_{o}(t) = \\frac{\\operatorname{atan2}\\!\\big(\\sin(o(t) - o(t-\\Delta t)),\\, \\cos(o(t) - o(t-\\Delta t))\\big)}{\\Delta t}",
-      "definition": "Instantaneous angular velocity of torso orientation (`o`) in degrees per second during transitions (such as a DB opening their hips from backpedal to sprint or a DL spinning/redirecting).",
-      "input_columns": [
-        "nflId",
-        "frameId",
-        "o",
-        "s"
-      ],
-      "source_tables": [
-        "combine_tracking.csv",
-        "game_tracking_2023.csv",
-        "game_tracking_2024.csv",
-        "game_tracking_2025.csv"
-      ],
-      "units": "Degrees per second (deg/s)",
-      "windowing_and_aggregation": "Evaluate joint product `|\u03c9_o(t)| * s(t)` during transition phases where `\u03b4_\u03b8` crosses from >120\u00b0 (backpedal) to <30\u00b0 (forward sprint).",
-      "missing_data_handling": "Interpolate at most 1 missing frame; exclude sequences with sensor dropouts.",
-      "leakage_concerns": "None.",
-      "implementation_status": "Documented & Ready for Pipeline Execution",
-      "validation_and_tests": "Verify circular difference bounded by [-1800 deg/s, +1800 deg/s] at 10 Hz."
+      "units": "Divergence: degrees [0, 180]; Hip-turn velocity: deg/s",
+      "windowing_and_aggregation": "Compute on active frames (`s >= 1.0 yd/s`) between `ball_snap` and play end; stratify by `coverage_assignment_at_snap` from `player_play.csv`.",
+      "missing_data_handling": "0% nulls verified in `o` and `dir` across all 22.65M game tracking rows.",
+      "leakage_concerns": "Post-draft in-game outcome metric; never use as a pre-draft predictor.",
+      "implementation_status": "Verified Against Real Schema",
+      "validation_and_tests": "Confirmed `o` is present in all 3 `game_tracking` CSVs and absent from `combine_tracking.csv`."
     },
     {
       "id": "FE-05",
       "name": "Mass-Adjusted Peak Momentum & Kinetic Power Proxy",
       "category": "Anthropometric-Kinematic Hybrids",
       "derivation_type": "Transformed & Joined",
-      "formula_latex": "p_{\\text{max}} = m_{\\text{kg}} \\cdot v_{\\text{max},\\,\\text{m/s}}, \\quad P_{\\text{burst}} = m_{\\text{kg}} \\cdot a_{\\text{m/s}^2}(t) \\cdot v_{\\text{m/s}}(t)",
-      "definition": "Physical linear momentum (kg\u00b7m/s) and instantaneous mechanical power proxy (Watts) combining player body mass from `players.csv` / `combine_results.csv` with 10 Hz velocity and acceleration from `combine_tracking.csv`.",
+      "formula_latex": "p_{\\text{max}} = (0.453592 \\cdot \\text{combine\\_weight}) \\cdot (0.9144 \\cdot s_{\\text{max}}), \\quad P_{\\text{burst}} = m_{\\text{kg}} \\cdot a_{\\text{m/s}^2}(t) \\cdot v_{\\text{m/s}}(t)",
+      "definition": "SI-consistent linear momentum (kg\u00b7m/s) and instantaneous mechanical power proxy (Watts) joining `combine_weight` (lbs) from `combine_results.csv` with 10 Hz speed `s` and acceleration `a` from `combine_tracking.csv`.",
       "input_columns": [
-        "weight",
+        "nfl_id",
+        "combine_weight",
         "s",
-        "a"
+        "a",
+        "entity_type"
       ],
       "source_tables": [
-        "players.csv",
         "combine_results.csv",
         "combine_tracking.csv"
       ],
-      "units": "Momentum: kg\u00b7m/s (using 1 lb = 0.453592 kg, 1 yd = 0.9144 m); Mechanical Power Proxy: Watts (J/s)",
-      "windowing_and_aggregation": "Convert `weight` (lbs -> kg) and `s`, `a` (yd -> m) explicitly before multiplication so physical units are SI-consistent.",
-      "missing_data_handling": "Fallback to `players.csv` weight if `combine_results.csv` weight is missing.",
-      "leakage_concerns": "Use pre-draft Combine weight rather than later veteran roster weight when evaluating pre-draft projection.",
-      "implementation_status": "Documented & Unit-Tested Conversion",
-      "validation_and_tests": "Verify dimensional conversion constants (0.45359237 kg/lb and 0.9144 m/yd)."
+      "units": "Momentum: kg\u00b7m/s; Mechanical Power Proxy: Watts (J/s)",
+      "windowing_and_aggregation": "Join `combine_results.csv` (510 rows, 0% null `combine_weight`) to `combine_tracking.csv` (`entity_type == 'PLAYER'`) on `nfl_id`.",
+      "missing_data_handling": "Zero nulls in `combine_weight`, `s`, and `a`.",
+      "leakage_concerns": "Strictly pre-draft measurements; zero leakage.",
+      "implementation_status": "Verified Against Real Schema",
+      "validation_and_tests": "Explicit SI unit conversion factors: `0.45359237 kg/lb` and `0.9144 m/yd`."
     },
     {
       "id": "FE-06",
       "name": "Position-Group Z-Score & Drill Path Tortuosity Index",
       "category": "Position-Group Comparisons & Spatial Efficiency",
       "derivation_type": "Aggregated",
-      "formula_latex": "\\tau_{\\text{path}} = \\frac{\\sum_{t=1}^{T} \\sqrt{(x_t - x_{t-1})^2 + (y_t - y_{t-1})^2}}{\\sqrt{(x_T - x_0)^2 + (y_T - y_0)^2}}, \\quad z_{i,g} = \\frac{x_i - \\mu_g}{\\sigma_g}",
-      "definition": "Ratio of total curvilinear distance traveled to straight-line Euclidean displacement across a drill segment (tortuosity/curvilinearity), standardized via within-position-group (`g` in {WR, TE, DB, OL, DL}) mean and standard deviation.",
+      "formula_latex": "\\tau_{\\text{path}} = \\frac{\\sum_{t} \\text{dis}_t}{\\sqrt{(x_T - x_0)^2 + (y_T - y_0)^2}}, \\quad z_{i,g} = \\frac{x_i - \\mu_g}{\\sigma_g}",
+      "definition": "Ratio of cumulative path length (`sum(dis)`) to straight-line Euclidean displacement over a drill attempt (`event_id`), standardized within each `combine_position` group (`DB`, `OL`, `DL`, `WR`, `TE`).",
       "input_columns": [
-        "nflId",
-        "position",
+        "nfl_id",
+        "combine_position",
+        "event_id",
+        "entity_type",
         "x",
         "y",
         "dis"
       ],
       "source_tables": [
-        "players.csv",
+        "combine_results.csv",
         "combine_tracking.csv"
       ],
-      "units": "Tortuosity: dimensionless (>= 1.0); Z-score: standard deviations (SD)",
-      "windowing_and_aggregation": "Compute per drill segment; fit `\u03bc_g` and `\u03c3_g` strictly on training cohort folds within each position group.",
-      "missing_data_handling": "Exclude incomplete drill segments.",
-      "leakage_concerns": "Fit normalization parameters (`\u03bc_g`, `\u03c3_g`) inside cross-validation folds to prevent test-cohort distribution leakage.",
-      "implementation_status": "Documented & Ready for Pipeline Execution",
-      "validation_and_tests": "Triangle inequality guarantees \u03c4_path >= 1.0 for any valid Euclidean trajectory."
+      "units": "Tortuosity: dimensionless (>= 1.0); Z-score: standard deviations",
+      "windowing_and_aggregation": "Compute per `(nfl_id, event_id)` for `entity_type == 'PLAYER'`; fit `\u03bc_g, \u03c3_g` inside CV training folds.",
+      "missing_data_handling": "Skip attempts where net displacement < 1.0 yd (e.g., stationary/loop drills returning to exact origin).",
+      "leakage_concerns": "Fit Z-score normalization strictly inside cross-validation folds.",
+      "implementation_status": "Verified Against Real Schema",
+      "validation_and_tests": "Verify \u03c4_path >= 1.0 on linear/open drills."
     },
     {
       "id": "FE-07",
-      "name": "In-Game Route-Break Velocity Retention & Separation Proxy",
+      "name": "In-Game Route Separation Over Cushion & YAC Over Expected (`player_play.csv`)",
       "category": "Regular-Season Play Context Outcomes",
       "derivation_type": "Aggregated (Play-Level Outcome)",
-      "formula_latex": "\\text{VR}_{\\text{route}} = \\frac{\\bar{s}_{[t_{\\text{break}},\\, t_{\\text{break}}+0.5\\text{s}]}}{\\bar{s}_{[t_{\\text{break}}-0.5\\text{s},\\, t_{\\text{break}}]}}, \\quad d_{\\text{sep}}(t) = \\min_{j \\in \\text{Def}} \\sqrt{(x_i(t) - x_j(t))^2 + (y_i(t) - y_j(t))^2}",
-      "definition": "On-field regular-season metric measuring a receiver's (WR/TE) speed retention across a route stem break and Euclidean distance to the nearest opposing defender at `pass_arrived` or break apex.",
+      "formula_latex": "\\text{Separation\\_Delta} = \\text{separation\\_at\\_pass\\_forward} - \\text{cushion}, \\quad \\text{YACOE} = \\text{yards\\_after\\_catch} - \\text{expected\\_yards\\_after\\_catch}",
+      "definition": "Official Next Gen Stats receiver performance outcomes computed directly from `player_play.csv`: net separation gained relative to pre-snap `cushion`, and Yards After Catch Over Expected (`YACOE`). Crucial because `game_tracking_*.csv` tracks only the 510 rookie cohort, not opposing veteran defenders.",
       "input_columns": [
-        "gameId",
-        "playId",
-        "nflId",
-        "routeRan",
-        "x",
-        "y",
-        "s",
-        "dir",
-        "event"
+        "game_id",
+        "play_id",
+        "nfl_id",
+        "route_ran",
+        "separation_at_pass_forward",
+        "cushion",
+        "yards_after_catch",
+        "expected_yards_after_catch"
       ],
       "source_tables": [
         "player_play.csv",
-        "game_tracking_2023.csv",
-        "game_tracking_2024.csv",
-        "game_tracking_2025.csv"
+        "games.csv"
       ],
-      "units": "Velocity Retention: dimensionless ratio; Separation: yards (yd)",
-      "windowing_and_aggregation": "Filter `player_play.csv` to plays where `routeRan` is a breaking route (e.g., OUT, IN, SLANT, HITCH, COMEBACK, POST, CORNER); aggregate median across a player's season.",
-      "missing_data_handling": "Ignore plays aborted by pre-snap penalty or quarterback sack prior to route break.",
-      "leakage_concerns": "This is a post-draft regular-season performance measure; use strictly as an analytical outcome/dependent variable, never as a pre-draft predictor.",
-      "implementation_status": "Documented & Ready for Pipeline Execution",
-      "validation_and_tests": "Verify all players compared on `d_sep(t)` share the exact same `(gameId, playId, frameId)`."
+      "units": "Yards (yd)",
+      "windowing_and_aggregation": "Join `games.csv` to filter `season_type == 'REG'`, exclude `play_nullified_by_penalty == 'Y'`, and aggregate per `nfl_id` and `route_ran`.",
+      "missing_data_handling": "Computed only on targeted/caught pass plays where metrics are non-null.",
+      "leakage_concerns": "Post-draft NFL outcome variable; never use as a pre-draft predictor.",
+      "implementation_status": "Verified Against Real Schema",
+      "validation_and_tests": "Verified all 4 columns exist in `player_play.csv`."
     },
     {
       "id": "FE-08",
       "name": "Combine-to-Game Kinematic Transfer Ratio (Functional Play Speed Index)",
       "category": "Cross-Context Stability",
       "derivation_type": "Aggregated & Joined",
-      "formula_latex": "\\text{KTR}_{99} = \\frac{Q_{0.99}\\!\\big(s_{\\text{NFL}}(i)\\big)}{Q_{0.99}\\!\\big(s_{\\text{Combine}}(i)\\big)}",
-      "definition": "Ratio of a player's 99th-percentile on-field regular-season speed to their 99th-percentile Combine drill speed, measuring functional speed translation in pads.",
+      "formula_latex": "\\text{KTR}_{99} = \\frac{Q_{0.99}\\!\\big(s_{\\text{NFL, REG}}(i)\\big)}{Q_{0.99}\\!\\big(s_{\\text{Combine, PLAYER}}(i)\\big)}",
+      "definition": "Ratio of a player's 99th-percentile regular-season padded game speed (`game_tracking_*.csv` joined with `games.season_type == 'REG'`) to their 99th-percentile Combine drill speed (`combine_tracking.csv` filtered to `entity_type == 'PLAYER'`).",
       "input_columns": [
-        "nflId",
-        "s"
+        "nfl_id",
+        "entity_type",
+        "s",
+        "game_id",
+        "season_type"
       ],
       "source_tables": [
         "combine_tracking.csv",
+        "games.csv",
         "game_tracking_2023.csv",
         "game_tracking_2024.csv",
         "game_tracking_2025.csv"
       ],
-      "units": "Dimensionless ratio (typically 0.85 to 1.05)",
-      "windowing_and_aggregation": "Compute 99th percentile over active play frames (`ball_snap` to `tackle`/`out_of_bounds`) for players with >= 200 tracked play frames.",
-      "missing_data_handling": "Require minimum exposure threshold (>= 200 frames) to stabilize the 99th-percentile estimator.",
-      "leakage_concerns": "Cross-context research metric bridging Combine and NFL tracking.",
-      "implementation_status": "Documented & Ready for Pipeline Execution",
-      "validation_and_tests": "Check sensitivity to minimum snap count thresholds."
+      "units": "Dimensionless ratio",
+      "windowing_and_aggregation": "Require >= 200 regular-season tracking frames per player to stabilize the 99th percentile.",
+      "missing_data_handling": "Exclude `BALL` rows in Combine tracking and preseason (`PRE`) games.",
+      "leakage_concerns": "Cross-context descriptive stability metric.",
+      "implementation_status": "Verified Against Real Schema",
+      "validation_and_tests": "Verify player exists in both tracking domains (497/510 players have game tracking)."
     }
   ],
   "official_sources": [
     {
       "id": "SRC-01",
-      "title": "NFL Big Data Bowl 2027 \u2014 Official Kaggle Competition Portal",
+      "title": "NFL Big Data Bowl 2027 \u2014 Official Kaggle Competition Overview & Data Description",
       "publisher": "National Football League (NFL) & Kaggle",
-      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data",
       "category": "Official Competition Source",
       "claims_supported": [
-        "Official competition identity (9th annual NFL Big Data Bowl, 2027 edition).",
-        "Research objective: uncovering non-obvious, actionable linkages between 10 Hz NFL Scouting Combine sensor tracking data and future regular-season NFL game performance.",
-        "Focus on five core position groups: WR, TE, DB, OL, and DL.",
-        "Analytical and research-oriented competition format ($100,000 total prize pool across Open Track, University Track, and Grand Prize; deadline January 6, 2027)."
+        "Official dataset structure: 9 CSV files, 158 columns total, ~2.31 GB, License: Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).",
+        "Verbatim column definitions, physical units, and cohort scope (510 rookie prospects drafted or signed between 2023 and 2025).",
+        "Confirmation that `game_tracking_2023/2024/2025.csv` tracks only the 510 rookie cohort prospects and that `combine_tracking.csv` includes both `PLAYER` and `BALL` entities."
       ],
       "verification_status": "Officially documented",
-      "last_verified": "2026-10-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "SRC-02",
-      "title": "Official Competition Dataset Inventory via Kaggle CLI (`nfl-big-data-bowl-2027`)",
-      "publisher": "Kaggle API / Competition Data Endpoint",
+      "title": "Direct Full-Dataset Verification of All 9 Official Competition CSV Files",
+      "publisher": "Local Competition Dataset Audit (`E:\\Education\\nfl-big-data-bowl-2027`)",
       "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data",
       "category": "Official Competition Files",
       "claims_supported": [
-        "Exact 9 competition files and byte sizes returned by `kaggle competitions files -c nfl-big-data-bowl-2027`.",
-        "File list: combine_results.csv (41,020 B), combine_tracking.csv (83,788,174 B), game_tracking_2023.csv (335,463,637 B), game_tracking_2024.csv (717,952,893 B), game_tracking_2025.csv (1,022,575,093 B), games.csv (43,174 B), player_career_successes.csv (13,801 B), player_play.csv (146,879,042 B), players.csv (47,301 B)."
+        "100% exact row counts across all 9 files (23,434,206 total rows across 158 columns).",
+        "Empirical primary-key uniqueness (0 duplicates on every table), exact null rates (e.g., 64.7% `three_cone` opt-outs, 24.9% UDFA draft nulls), and exact join overlap percentages (99.12%\u2013100%).",
+        "Verified data-quality catches: 147 preseason (`PRE`) games in `games.csv`, `LA` vs. `LAR` Rams abbreviation shift in 2025, 82 negative acceleration rows in `game_tracking_2025.csv`, `visitor_team_win_probility_added` spelling, and `314,197` actual rows in `player_play.csv`."
       ],
       "verification_status": "Verified from data",
-      "last_verified": "2026-10-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "SRC-03",
@@ -566,11 +717,11 @@
       "url": "https://operations.nfl.com/programs-initiatives/innovation/big-data-bowl",
       "category": "Official NFL Source",
       "claims_supported": [
-        "Next Gen Stats (NGS) 10 Hz RFID player tracking infrastructure and coordinate conventions.",
-        "Program structure connecting sports analytics researchers with NFL club front offices, coaches, and scouting departments."
+        "Next Gen Stats (NGS) 10 Hz player tracking infrastructure and field coordinate standards (120 \u00d7 53.33 yards).",
+        "Competition mission connecting sports analytics researchers with NFL clubs."
       ],
       "verification_status": "Officially documented",
-      "last_verified": "2026-10-25"
+      "last_verified": "2026-12-04"
     },
     {
       "id": "SRC-04",
@@ -579,86 +730,72 @@
       "url": "https://www.kaggle.com/docs/api",
       "category": "Official Technical Documentation",
       "claims_supported": [
-        "Authentication mechanisms (OAuth `kaggle auth login`, `KAGGLE_API_TOKEN`, `~/.kaggle/access_token`, and legacy `~/.kaggle/kaggle.json`).",
-        "Competition rules acceptance requirements and rate-limit / download behavior."
+        "CLI authentication and competition dataset download specifications."
       ],
       "verification_status": "Officially documented",
-      "last_verified": "2026-10-25"
-    },
-    {
-      "id": "SRC-05",
-      "title": "Official Kaggle CLI Repository (`kaggle-cli` v2.2.5)",
-      "publisher": "Kaggle Inc. (GitHub)",
-      "url": "https://github.com/Kaggle/kaggle-cli",
-      "category": "Official Technical Documentation",
-      "claims_supported": [
-        "CLI command syntax for `kaggle competitions files` and `kaggle competitions download`.",
-        "Automatic server-side `.csv.zip` archive wrapping and local extraction behavior inspected in `kaggle_api_extended.py`."
-      ],
-      "verification_status": "Officially documented",
-      "last_verified": "2026-10-25"
+      "last_verified": "2026-12-04"
     }
   ],
   "glossary": [
     {
-      "term": "10 Hz RFID Sensor Tracking",
+      "term": "10 Hz Optical Sensor Tracking",
       "category": "Tracking & Biomechanics",
-      "definition": "Ultra-wideband Radio Frequency Identification (RFID) tags embedded in player shoulder pads that broadcast spatial position and kinematic derivatives 10 times per second (every 100 milliseconds / 0.1s).",
-      "source_label": "Officially documented (NFL Football Operations / Next Gen Stats)"
+      "definition": "High-frequency player tracking sampled every 0.10 seconds (10 frames per second), recording field coordinates (`x`, `y`), speed (`s`), acceleration (`a`), frame displacement (`dis`), direction (`dir`), and (in game tracking) body orientation (`o`).",
+      "source_label": "Officially documented (Kaggle Data Description)"
     },
     {
-      "term": "3-Cone Drill (L-Drill)",
+      "term": "Cohort-Only Game Tracking",
+      "category": "Dataset Architecture",
+      "definition": "In `game_tracking_2023/2024/2025.csv`, only the 510 rookie cohort prospects (2023\u20132025 draft classes) are tracked\u2014NOT all 22 players on the field. Use `player_play.csv` for interaction metrics like `separation_at_pass_forward` and `cushion`.",
+      "source_label": "Officially documented & Verified from data"
+    },
+    {
+      "term": "UDFA (Undrafted Free Agent)",
+      "category": "NFL Draft",
+      "definition": "A prospect who was not selected in Rounds 1\u20137 of the NFL Draft and signed as a free agent afterward. In `players.csv`, UDFAs (127 of 510 players = 24.9%) have null values for `draft_round`, `draft_pick_within_round`, and `draft_overall_pick`.",
+      "source_label": "Officially documented & Verified from data"
+    },
+    {
+      "term": "3-Cone Drill (`three_cone`) & Short Shuttle (`short_shuttle`)",
       "category": "NFL Scouting Combine",
-      "definition": "Standardized agility test where a prospect sprints 5 yards to a first cone, returns to the start line, sprints back around the first cone, weaves inside and around a third cone set at a 90-degree angle, and finishes around the second cone. Tests braking, hip sink, and tight-radius bend.",
-      "source_label": "Officially documented (NFL Scouting Combine)"
+      "definition": "Standardized agility drills measuring tight-radius bend and lateral redirection. In `combine_results.csv`, 64.7% opted out of `three_cone` and 60.6% opted out of `short_shuttle`.",
+      "source_label": "Verified from data"
     },
     {
-      "term": "20-Yard Short Shuttle (5-10-5)",
-      "category": "NFL Scouting Combine",
-      "definition": "Lateral agility drill in which a prospect starts in a three-point stance, moves 5 yards to one side, touches the line, sprints 10 yards in the opposite direction, touches the line, and sprints 5 yards back through the starting line.",
-      "source_label": "Officially documented (NFL Scouting Combine)"
+      "term": "NGS Draft Scores (`ngs_athleticism_score`, `ngs_final_score`)",
+      "category": "Next Gen Stats",
+      "definition": "Official Next Gen Stats 0\u2013100 scale ratings summarizing a prospect's Combine athleticism, college statistical production (`ngs_college_production_score`), and overall composite draft grade (`ngs_final_score`).",
+      "source_label": "Officially documented (Kaggle Data Description)"
     },
     {
-      "term": "10-Yard Split",
-      "category": "NFL Scouting Combine",
-      "definition": "Elapsed time over the first 10 yards of the 40-yard dash. Widely used by scouts to evaluate initial explosive burst off the line of scrimmage, particularly for offensive and defensive linemen.",
-      "source_label": "Officially documented (NFL Scouting Combine)"
-    },
-    {
-      "term": "Orientation (o) vs. Direction (dir)",
+      "term": "Orientation (`o`) vs. Direction (`dir`)",
       "category": "Tracking & Biomechanics",
-      "definition": "`o` measures the angle (0\u00b0\u2013360\u00b0) that a player's chest/shoulder pads are facing, whereas `dir` measures the angle (0\u00b0\u2013360\u00b0) of the player's instantaneous velocity vector. Their circular difference quantifies backpedaling, strafing, and hip-turn decoupling.",
-      "source_label": "Officially documented (NFL Next Gen Stats Schema)"
+      "definition": "`o` is the angle (0\u2013360\u00b0) a player's body/chest is facing, while `dir` is the angle (0\u2013360\u00b0) of their velocity vector. Note that `o` is present ONLY in `game_tracking_*.csv`, whereas `dir` is present in both Combine and game tracking.",
+      "source_label": "Officially documented & Verified from data"
     },
     {
-      "term": "Braking Efficiency / Tangential Deceleration",
-      "category": "Tracking & Biomechanics",
-      "definition": "The rate at which an athlete reduces forward speed (`ds/dt < 0`) over a short time or distance window prior to a cut, while maintaining postural control to transition into re-acceleration.",
-      "source_label": "Inferred from data (Sports Biomechanics Formulation)"
+      "term": "EPA (`expected_points_added`) & Win Probability Added",
+      "category": "Football Analytics",
+      "definition": "Play-level value metrics in `player_play.csv` measuring how much a single play increased or decreased a team's expected points or probability of winning the game.",
+      "source_label": "Officially documented (Kaggle Data Description)"
     },
     {
-      "term": "Play Direction Standardization",
+      "term": "Player Get-Off (`player_get_off`) & Quick Pressure (`quick_pressure`)",
+      "category": "Pass Rush Analytics",
+      "definition": "`player_get_off` measures seconds from `ball_snap` until a defensive rusher crosses the line of scrimmage. `quick_pressure` flags pressures generated within 2.50 seconds of the snap.",
+      "source_label": "Officially documented (Kaggle Data Description)"
+    },
+    {
+      "term": "Play Direction Standardization (`play_direction`)",
       "category": "Data Engineering",
-      "definition": "Coordinate transformation flipping `x -> 120 - x`, `y -> 53.3 - y`, and rotating `o` and `dir` by 180\u00b0 (modulo 360\u00b0) on plays where `playDirection == 'left'`, ensuring all offensive plays move left-to-right.",
-      "source_label": "Officially documented (NFL Big Data Bowl Convention)"
+      "definition": "`play_direction` (`left` or `right`) lives in `player_play.csv` (not inside `game_tracking_*.csv`). Join `player_play.csv` on `(game_id, play_id, nfl_id)` to flip `x`, `y`, `o`, `dir` when standardizing plays left-to-right.",
+      "source_label": "Verified from data"
     },
     {
-      "term": "Survivorship & Draft-Selection Bias (Collider Bias)",
+      "term": "Survivorship & Right-Censoring Bias",
       "category": "Statistical Methodology",
-      "definition": "Distortion in estimated relationships between Combine traits and NFL outcomes caused by conditioning on players who were drafted and earned regular-season snaps. Because draft selection itself depends on Combine scores, conditioning on roster survival induces collider stratification.",
-      "source_label": "Officially documented (Causal Inference & Sports Analytics Methodology)"
-    },
-    {
-      "term": "Many-to-Many Join Multiplication Hazard",
-      "category": "Data Engineering",
-      "definition": "Relational error occurring when two tables with multiple rows per entity (such as joining `combine_tracking.csv` directly to `game_tracking_2023.csv` on `nflId` without pre-aggregation, or joining on `playId` without `gameId`) produce a Cartesian product per key.",
-      "source_label": "Verified from data (Relational Data Architecture Principle)"
-    },
-    {
-      "term": "Grain (Table Granularity)",
-      "category": "Data Engineering",
-      "definition": "The real-world atomic entity or observation represented by a single row in a table, uniquely identified by its primary or composite key (e.g., one row per player in `players.csv` vs. one row per player-play-frame in `game_tracking_2023.csv`).",
-      "source_label": "Officially documented (Dimensional Modeling Standard)"
+      "definition": "Because 2023 draftees have 3 NFL seasons (up to 51 regular-season games) while 2025 rookies have only 1 season (up to 17 games), cumulative metrics in `player_career_successes.csv` must be normalized by `draft_year` exposure.",
+      "source_label": "Verified from data"
     }
   ]
 }

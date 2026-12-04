@@ -66,8 +66,8 @@ describe('NFL Big Data Bowl 2027 Documentation Portal', () => {
 
     expect(screen.getAllByText(/Global Data Dictionary/i).length).toBeGreaterThan(0);
     const input = screen.getByLabelText(/Search global dictionary/i);
-    fireEvent.change(input, { target: { value: 'fortyYardDash' } });
-    expect(screen.getAllByText('fortyYardDash').length).toBeGreaterThan(0);
+    fireEvent.change(input, { target: { value: 'three_cone' } });
+    expect(screen.getAllByText('three_cone').length).toBeGreaterThan(0);
   });
 
   it('renders ER Data Model, Research Questions, Feature Engineering, Data Quality, Visual Explorer, Methodology, Sources, and Glossary routes', () => {

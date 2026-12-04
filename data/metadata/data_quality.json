@@ -1,155 +1,133 @@
 {
-  "metadata_schema_version": "1.0.0",
-  "pipeline_version": "1.0.0",
-  "generated_at_utc": "2026-10-25T17:24:56.481206+00:00",
+  "metadata_schema_version": "2.0.0",
+  "pipeline_version": "2.0.0",
+  "generated_at_utc": "2026-12-04T17:09:45.307512+00:00",
   "summary": {
     "total_tables": 9,
-    "locally_profiled_tables": 0,
-    "uninspected_tables": 9,
-    "large_tracking_files_deferred": [
-      "game_tracking_2023.csv",
-      "game_tracking_2024.csv",
-      "game_tracking_2025.csv"
-    ],
-    "total_findings_and_status_items": 9
+    "locally_profiled_tables": 9,
+    "uninspected_tables": 0,
+    "large_tracking_files_deferred": [],
+    "total_findings_and_status_items": 6
   },
   "known_structural_hazards": [
     {
       "id": "DQ-HAZ-01",
-      "title": "Combine Drill Opt-Out Missingness (Selection Bias)",
+      "title": "Combine Tracking Includes 32,095 `BALL` Rows Tagged with Player `nfl_id`",
       "affected_tables": [
-        "combine_results.csv",
         "combine_tracking.csv"
       ],
-      "evidence_status": "Officially documented",
-      "description": "Prospects frequently opt out of specific Combine drills (e.g., 3-cone, short shuttle, or 40-yard dash) due to training strategy, minor injury, or high projected draft status. Missingness in Combine drills is Missing Not At Random (MNAR).",
-      "mitigation": "Never use naive mean imputation on Combine drill times; model drill participation indicators explicitly or evaluate within drill-complete sub-cohorts."
+      "evidence_status": "Verified from data",
+      "description": "`combine_tracking.csv` contains 431,094 `PLAYER` rows and 32,095 `BALL` rows, and every `BALL` row carries the `nfl_id` of the prospect performing that drill. Thrown balls reach speeds up to 25.79 yd/s and frame displacements up to 45.29 yd.",
+      "mitigation": "Always filter `entity_type == 'PLAYER'` before computing player speed, acceleration, or distance features."
     },
     {
       "id": "DQ-HAZ-02",
-      "title": "Unsigned Acceleration (`a`) vs. Signed Tangential Deceleration (`ds/dt`)",
+      "title": "Heavy Combine Agility & Bench Drill Opt-Outs (60%\u201365% Missing, MNAR)",
       "affected_tables": [
-        "combine_tracking.csv",
-        "game_tracking_2023.csv",
-        "game_tracking_2024.csv",
-        "game_tracking_2025.csv"
+        "combine_results.csv"
       ],
-      "evidence_status": "Officially documented",
-      "description": "In Next Gen Stats 10 Hz tracking files, column `a` represents the non-negative scalar magnitude of the acceleration vector (`a >= 0`). Treating high `a` during braking phases as positive forward acceleration corrupts burst vs. deceleration analyses.",
-      "mitigation": "Derive signed tangential acceleration/deceleration via finite differences of speed (`ds/dt`) or by projecting the acceleration vector onto the motion direction vector (`dir`)."
+      "evidence_status": "Verified from data",
+      "description": "Verified missingness across 510 prospects: `three_cone` is 64.7% null (330/510), `bench_reps` is 62.4% null (318/510), `short_shuttle` is 60.6% null (309/510), `broad_jump` is 17.1% null, `forty` is 16.9% null, `ten_yd_split` is 16.7% null, and `vertical` is 14.1% null.",
+      "mitigation": "Never use naive mean imputation; use 10 Hz skill-drill tracking (`combine_tracking.csv`) or `ngs_athleticism_score` (0% null) alongside explicit opt-out indicators."
     },
     {
       "id": "DQ-HAZ-03",
-      "title": "Circular Angle Discontinuity at 0\u00b0 / 360\u00b0 Boundary (`o` and `dir`)",
+      "title": "Preseason (`PRE`) Games Included in `games.csv` & Rams Code Shift (`LA` -> `LAR`)",
       "affected_tables": [
-        "combine_tracking.csv",
-        "game_tracking_2023.csv",
-        "game_tracking_2024.csv",
-        "game_tracking_2025.csv"
-      ],
-      "evidence_status": "Officially documented",
-      "description": "Orientation (`o`) and direction (`dir`) are recorded in degrees modulo 360. A 2-degree rotation from 359\u00b0 to 1\u00b0 produces a naive arithmetic difference of -358\u00b0.",
-      "mitigation": "Always compute angular differences using circular unwrapping: `atan2(sin(\u03b82 - \u03b81), cos(\u03b82 - \u03b81))`."
-    },
-    {
-      "id": "DQ-HAZ-04",
-      "title": "Play Direction (`left` vs. `right`) Coordinate Inversion",
-      "affected_tables": [
-        "game_tracking_2023.csv",
-        "game_tracking_2024.csv",
-        "game_tracking_2025.csv"
-      ],
-      "evidence_status": "Officially documented",
-      "description": "Raw stadium coordinates `x` (0\u2013120) and `y` (0\u201353.3) depend on which endzone the offense is attacking (`playDirection`).",
-      "mitigation": "Standardize all plays to move left-to-right (`x_std = 120 - x`, `y_std = 53.3 - y`, `o_std = (o + 180) % 360`, `dir_std = (dir + 180) % 360` when `playDirection == 'left'`)."
-    },
-    {
-      "id": "DQ-HAZ-05",
-      "title": "Frame-Level Many-to-Many Join Explosion",
-      "affected_tables": [
-        "combine_tracking.csv",
+        "games.csv",
         "player_play.csv",
         "game_tracking_2023.csv",
         "game_tracking_2024.csv",
         "game_tracking_2025.csv"
       ],
       "evidence_status": "Verified from data",
-      "description": "Joining `combine_tracking.csv` directly to `game_tracking_YYYY.csv` on `nflId`, or joining on `playId` without `gameId`, multiplies rows by thousands per player.",
-      "mitigation": "Aggregate frame-level tables to player-drill or player-play summaries prior to cross-domain joins."
+      "description": "Although Kaggle's summary text describes `season_type` as REG/POST, the actual `games.csv` (1,002 rows) contains 816 `REG`, 147 `PRE` (preseason), and 39 `POST` games (`week` 0\u201323). Additionally, the Los Angeles Rams are coded as `LA` in 2023\u20132024 and `LAR` in 2025 (33 unique team codes).",
+      "mitigation": "Join `games.csv` and filter `season_type == 'REG'` (or `['REG', 'POST']`) to exclude preseason games, and map `LA` -> `LAR` for team grouping."
+    },
+    {
+      "id": "DQ-HAZ-04",
+      "title": "82 Negative Acceleration (`a < 0`) Anomaly Rows in `game_tracking_2025.csv`",
+      "affected_tables": [
+        "game_tracking_2025.csv"
+      ],
+      "evidence_status": "Verified from data",
+      "description": "While `combine_tracking.csv`, `game_tracking_2023.csv`, and `game_tracking_2024.csv` have strictly non-negative `a >= 0.0`, `game_tracking_2025.csv` contains exactly 82 frames (out of 11,160,903) with negative acceleration down to `-14.396 yd/s\u00b2`.",
+      "mitigation": "Filter or take `abs(a)` on those 82 rows when computing peak acceleration magnitude, and always compute signed tangential deceleration via `ds/dt`."
+    },
+    {
+      "id": "DQ-HAZ-05",
+      "title": "Cohort-Only Game Tracking (No Opposing Veterans) & No `o` in Combine Tracking",
+      "affected_tables": [
+        "combine_tracking.csv",
+        "game_tracking_2023.csv",
+        "game_tracking_2024.csv",
+        "game_tracking_2025.csv",
+        "player_play.csv"
+      ],
+      "evidence_status": "Verified from data",
+      "description": "1) `game_tracking_*.csv` tracks ONLY the 510 rookie cohort prospects (not all 22 players on the field), so nearest-defender distance cannot be computed from raw coordinates. 2) Body orientation `o` exists ONLY in `game_tracking_*.csv`, NOT in `combine_tracking.csv`. 3) `play_direction` lives in `player_play.csv` (with 50 null rows), not inside `game_tracking_*.csv`.",
+      "mitigation": "Use `separation_at_pass_forward` and `cushion` from `player_play.csv`, use `dir` for cross-context Combine-to-Game angular analysis, and join `play_direction` from `player_play.csv`."
+    },
+    {
+      "id": "DQ-HAZ-06",
+      "title": "Minor Schema & Documentation Discrepancies (`probility` Typo, Duplicate Names, Row Count)",
+      "affected_tables": [
+        "player_play.csv",
+        "players.csv"
+      ],
+      "evidence_status": "Verified from data",
+      "description": "1) In `player_play.csv`, column #20 is spelled `visitor_team_win_probility_added` (missing `ab`), and actual file row count is `314,197` (vs. `316,338` cited in Kaggle prose). 2) In `players.csv`, `display_name` has 2 duplicate names (`Anthony Johnson` x2, `Leonard Taylor` x2) and 127 UDFAs (24.9%) have null draft pick fields.",
+      "mitigation": "Reference exact header spelling `visitor_team_win_probility_added` in code and ALWAYS join players on `nfl_id` (never `display_name`)."
     }
   ],
   "table_findings": [
     {
+      "table_name": "players.csv",
+      "column_name": "display_name / draft_round",
+      "anomaly_type": "Duplicate Names & Expected UDFA Nulls",
+      "severity": "Info",
+      "evidence_status": "Verified from data",
+      "description": "510 unique `nfl_id`s; 2 duplicate names (`Anthony Johnson`, `Leonard Taylor`); 127 UDFAs (24.9%) with null draft pick columns."
+    },
+    {
       "table_name": "combine_results.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`combine_results.csv` (40.1 KB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
+      "column_name": "three_cone / bench_reps / short_shuttle",
+      "anomaly_type": "High Drill Opt-Out Missingness",
+      "severity": "Warning",
+      "evidence_status": "Verified from data",
+      "description": "64.7% null in `three_cone`, 62.4% null in `bench_reps`, 60.6% null in `short_shuttle` (MNAR prospect opt-outs)."
     },
     {
       "table_name": "combine_tracking.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`combine_tracking.csv` (79.91 MB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
-    },
-    {
-      "table_name": "game_tracking_2023.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`game_tracking_2023.csv` (319.92 MB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
-    },
-    {
-      "table_name": "game_tracking_2024.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`game_tracking_2024.csv` (684.69 MB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
-    },
-    {
-      "table_name": "game_tracking_2025.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`game_tracking_2025.csv` (975.20 MB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
+      "column_name": "entity_type",
+      "anomaly_type": "Mixed PLAYER & BALL Entities",
+      "severity": "Warning",
+      "evidence_status": "Verified from data",
+      "description": "Contains 431,094 `PLAYER` rows and 32,095 `BALL` rows (balls reach 25.79 yd/s). Must filter `entity_type == 'PLAYER'`."
     },
     {
       "table_name": "games.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`games.csv` (42.2 KB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
-    },
-    {
-      "table_name": "player_career_successes.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`player_career_successes.csv` (13.5 KB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
+      "column_name": "season_type / home_team_abbr",
+      "anomaly_type": "Preseason Inclusion & Rams Code Change",
+      "severity": "Warning",
+      "evidence_status": "Verified from data",
+      "description": "Includes 147 `PRE` games alongside 816 `REG` and 39 `POST`; Rams appear as `LA` (2023\u20132024) and `LAR` (2025)."
     },
     {
       "table_name": "player_play.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`player_play.csv` (140.07 MB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
+      "column_name": "visitor_team_win_probility_added / play_direction",
+      "anomaly_type": "Column Typo & 50 Null Directions",
+      "severity": "Info",
+      "evidence_status": "Verified from data",
+      "description": "314,197 rows (0 duplicates on `game_id, play_id, nfl_id`); official column typo `probility`; 50 rows missing `play_direction`."
     },
     {
-      "table_name": "players.csv",
-      "column_name": "(Table-Level)",
-      "anomaly_type": "Pending Local CSV Inspection",
-      "severity": "Unverified",
-      "evidence_status": "Unverified",
-      "description": "`players.csv` (46.2 KB) is cataloged from the official Kaggle CLI listing but has not yet been downloaded into `data/raw/` for row-level profiling."
+      "table_name": "game_tracking_2025.csv",
+      "column_name": "a",
+      "anomaly_type": "82 Negative Acceleration Outliers",
+      "severity": "Warning",
+      "evidence_status": "Verified from data",
+      "description": "82 of 11,160,903 frames contain negative `a` (down to -14.396 yd/s\u00b2), unlike 2023 and 2024 where `min(a) == 0.0`."
     }
   ]
 }

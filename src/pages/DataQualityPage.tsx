@@ -50,8 +50,8 @@ export const DataQualityPage: React.FC = () => {
               <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-semibold">
                 <th className="py-2.5 px-4">Table</th>
                 <th className="py-2.5 px-4">Category</th>
-                <th className="py-2.5 px-4">Listed Size</th>
-                <th className="py-2.5 px-4">Columns</th>
+                <th className="py-2.5 px-4 text-right">Exact Rows</th>
+                <th className="py-2.5 px-4 text-right">Columns</th>
                 <th className="py-2.5 px-4">Evidence</th>
               </tr>
             </thead>
@@ -67,8 +67,12 @@ export const DataQualityPage: React.FC = () => {
                     </Link>
                   </td>
                   <td className="py-2.5 px-4 text-slate-600">{t.category}</td>
-                  <td className="py-2.5 px-4 font-mono text-slate-600">{t.size_formatted}</td>
-                  <td className="py-2.5 px-4 font-mono text-slate-700">{t.column_count} cols</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-slate-800 font-medium">
+                    {t.row_count !== null ? t.row_count.toLocaleString() : '—'}
+                  </td>
+                  <td className="py-2.5 px-4 text-right font-mono text-slate-700">
+                    {t.column_count} cols
+                  </td>
                   <td className="py-2.5 px-4">
                     <EvidenceBadge status={t.evidence_status} />
                   </td>

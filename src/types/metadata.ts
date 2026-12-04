@@ -191,6 +191,21 @@ export interface GlossaryTerm {
   source_label: string;
 }
 
+export interface EmpiricalChartsData {
+  cohort_by_combine_position: Array<{ code: string; count: number; pct: number }>;
+  cohort_by_draft_year: Array<{ year: number; count: number }>;
+  draft_status_split: { drafted: number; undrafted_udfa: number };
+  combine_drill_missingness: Array<{
+    label: string;
+    column: string;
+    missing_count: number;
+    present_count: number;
+    missing_pct: number;
+  }>;
+  combine_tracking_drill_types: Array<{ drill_type: string; frames: number }>;
+  games_by_season_type: Array<{ season_type: string; count: number }>;
+}
+
 export const fileInventory = fileInventoryRaw as {
   metadata_schema_version: string;
   pipeline_version: string;
@@ -213,6 +228,8 @@ export const fileInventory = fileInventoryRaw as {
     unverified_files_count: number;
     total_local_size_bytes: number;
     total_local_size_formatted: string;
+    total_verified_rows?: number;
+    total_verified_columns?: number;
   };
   files: InventoryFile[];
 };
@@ -278,6 +295,7 @@ export const analysisCatalog = analysisCatalogRaw as {
   competition_overview: {
     official_title: string;
     edition: string;
+    license?: string;
     kaggle_url: string;
     nfl_ops_url: string;
     research_objective: string;
@@ -289,6 +307,7 @@ export const analysisCatalog = analysisCatalogRaw as {
       focus: string;
     }>;
   };
+  empirical_charts?: EmpiricalChartsData;
   research_questions: ResearchQuestion[];
   feature_engineering: EngineeredFeature[];
   official_sources: OfficialSource[];

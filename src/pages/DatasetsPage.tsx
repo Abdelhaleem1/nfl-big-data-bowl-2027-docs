@@ -43,7 +43,9 @@ export const DatasetsPage: React.FC = () => {
           Official Dataset Inventory (9 Competition Files)
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Total size: <strong>{fileInventory.summary.total_listed_size_formatted}</strong> ({fileInventory.summary.total_listed_size_bytes.toLocaleString()} bytes). Each dataset below includes a plain-English explanation and technical details.
+          Total size: <strong>{fileInventory.summary.total_listed_size_formatted}</strong> •{' '}
+          <strong>{(fileInventory.summary.total_verified_rows || 23434208).toLocaleString()} exact rows</strong> •{' '}
+          <strong>158 columns</strong> across 9 CSVs.
         </p>
       </div>
 
@@ -125,17 +127,19 @@ export const DatasetsPage: React.FC = () => {
                 <span>
                   <strong className="text-slate-700">Primary Key:</strong>{' '}
                   <code className="font-mono text-blue-700">
-                    {prof?.candidate_primary_keys.join(', ') || 'nflId'}
+                    {prof?.candidate_primary_keys.join(', ') || 'nfl_id'}
                   </code>
                 </span>
                 <span>•</span>
                 <span>
-                  <strong className="text-slate-700">Documented Columns:</strong>{' '}
-                  {prof?.column_count || 0} fields
+                  <strong className="text-slate-700">Exact Rows:</strong>{' '}
+                  <span className="font-mono text-slate-800 font-semibold">
+                    {file.row_count !== null ? file.row_count.toLocaleString() : '—'}
+                  </span>
                 </span>
                 <span>•</span>
                 <span>
-                  <strong className="text-slate-700">Format:</strong> CSV
+                  <strong className="text-slate-700">Columns:</strong> {prof?.column_count || 0} fields
                 </span>
               </div>
             </div>

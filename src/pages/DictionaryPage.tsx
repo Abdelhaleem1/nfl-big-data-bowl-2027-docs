@@ -40,10 +40,10 @@ export const DictionaryPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
-            Global Data Dictionary ({columnDictionary.total_documented_columns} Columns)
+            Global Data Dictionary ({columnDictionary.total_documented_columns} Verified Columns)
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Search fields across all 9 competition tables.
+            Search all 158 verified fields across the 9 competition CSV tables.
           </p>
         </div>
 
@@ -65,7 +65,7 @@ export const DictionaryPage: React.FC = () => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search column name (e.g., nflId, fortyYardDash, s, a, o, dir)..."
+            placeholder="Search column name (e.g., nfl_id, forty, three_cone, route_ran, separation, s, a)..."
             aria-label="Search global dictionary"
             className="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900"
           />
@@ -95,6 +95,7 @@ export const DictionaryPage: React.FC = () => {
               <th className="py-2.5 px-4">Table</th>
               <th className="py-2.5 px-4">Type</th>
               <th className="py-2.5 px-4">Description</th>
+              <th className="py-2.5 px-4">Null %</th>
               <th className="py-2.5 px-4">Units</th>
               <th className="py-2.5 px-4">Evidence</th>
             </tr>
@@ -119,11 +120,18 @@ export const DictionaryPage: React.FC = () => {
                     {col.table_name}
                   </Link>
                 </td>
-                <td className="py-2.5 px-4 text-slate-600 whitespace-nowrap">
-                  {col.semantic_type}
+                <td className="py-2.5 px-4 font-mono text-slate-600 whitespace-nowrap">
+                  {col.physical_type}
                 </td>
                 <td className="py-2.5 px-4 text-slate-700 max-w-md">{col.meaning}</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">{col.units}</td>
+                <td className="py-2.5 px-4 font-mono text-slate-600 whitespace-nowrap">
+                  {col.null_proportion !== null
+                    ? `${(col.null_proportion * 100).toFixed(1)}%`
+                    : '—'}
+                </td>
+                <td className="py-2.5 px-4 font-mono text-slate-600 whitespace-nowrap">
+                  {col.units}
+                </td>
                 <td className="py-2.5 px-4 whitespace-nowrap">
                   <EvidenceBadge status={col.evidence_status} />
                 </td>

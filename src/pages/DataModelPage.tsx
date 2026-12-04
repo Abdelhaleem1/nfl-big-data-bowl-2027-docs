@@ -185,10 +185,10 @@ export const DataModelPage: React.FC = () => {
                       {node.filename}
                     </text>
                     <text x={12} y={44} className="fill-blue-700 font-mono text-[10px]">
-                      PK: {prof?.candidate_primary_keys.join(', ') || 'nflId'}
+                      PK: {prof?.candidate_primary_keys.join(', ') || 'nfl_id'}
                     </text>
                     <text x={12} y={60} className="fill-slate-500 text-[10px]">
-                      {prof?.size_formatted} • {prof?.column_count} cols
+                      {prof?.row_count?.toLocaleString()} rows • {prof?.column_count} cols
                     </text>
                   </g>
                 );
